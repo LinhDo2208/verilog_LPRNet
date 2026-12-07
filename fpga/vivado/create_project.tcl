@@ -37,11 +37,11 @@ add_files -norecurse $mems
 set_property file_type {Memory Initialization Files} [get_files $mems]
 
 # ---------------- mo phong
-add_files -fileset sim_1 -norecurse $fpga_dir/tb/tb_lprnet.v
-set tmems [list $fpga_dir/mem/test_image.mem $fpga_dir/mem/test_expected.mem]
+add_files -fileset sim_1 -norecurse [glob $fpga_dir/tb/*.v]
+set tmems [glob $fpga_dir/mem/test_*.mem]
 add_files -fileset sim_1 -norecurse $tmems
 set_property file_type {Memory Initialization Files} [get_files $tmems]
-set_property top tb_lprnet [get_filesets sim_1]
+set_property top tb_lprnet [get_filesets sim_1]   ;# doi thanh tb_lprnet_multi de chay nhieu anh
 set_property top_lib xil_defaultlib [get_filesets sim_1]
 set_property -name {xsim.simulate.runtime} -value {all} -objects [get_filesets sim_1]
 update_compile_order -fileset sources_1

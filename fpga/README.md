@@ -26,10 +26,12 @@ ARM (PS) chỉ ghi ảnh biển số **đã cắt** vào PL qua AXI4-Lite và đ
 | `rtl/lprnet_op_rom.v` | Bảng 24 lệnh (layer) – **sinh tự động** từ Python |
 | `rtl/lprnet_mem.v` | RAM/ROM (URAM cho feature map, BRAM cho trọng số) |
 | `tb/tb_lprnet.v` | Testbench: nạp ảnh qua AXI, chạy, so sánh bit-exact với Python |
+| `tb/tb_lprnet_multi.v` | Testbench nhiều ảnh: tính độ chính xác theo nhãn (mục 5.3) |
 | `python/lprnet_fpga.py` | Mô hình số nguyên **bit-exact** với RTL + lượng tử hoá + xuất `.mem` |
 | `python/export_fpga.py` | Lượng tử hoá `.pth` → các file `.mem` trong `mem/` |
 | `python/make_test_vector.py` | Ảnh đã cắt → `test_image.mem`, `test_expected.mem`, `sw/baremetal/test_image.h` |
 | `python/gen_op_rom.py` | Sinh lại `rtl/lprnet_op_rom.v` |
+| `python/make_test_set.py` | Thư mục ảnh → dữ liệu cho testbench nhiều ảnh (`test_set_*.mem`) |
 | `python/make_synthetic_plates.py` | Tạo ảnh biển số giả (chỉ để thử luồng khi chưa có dữ liệu) |
 | `../run_logger.py` | Ghi log mỗi lần chạy script Python vào `logs/` (mục 9) |
 | `mem/` | Trọng số đã lượng tử hoá (`lprnet_*.mem`), ảnh test và kết quả mong đợi |
@@ -39,6 +41,8 @@ ARM (PS) chỉ ghi ảnh biển số **đã cắt** vào PL qua AXI4-Lite và đ
 | `sim/run_iverilog.sh` | Mô phỏng bằng Icarus Verilog (miễn phí) |
 | `sw/pynq/lprnet_zcu104.py` | Chạy trên board bằng PYNQ: đọc ảnh jpg/png bất kỳ |
 | `sw/baremetal/main.c` | Chạy trên board bằng Vitis bare-metal (ảnh nhúng trong `test_image.h`) |
+| `sw/baremetal_uart/main_uart.c` | Bare-metal nhận ảnh qua UART từ máy tính, trả kết quả |
+| `sw/uart/lprnet_uart.py` | Script máy tính gửi ảnh qua UART, tính độ chính xác cho cả thư mục |
 
 ## 2. Kiến trúc phần cứng
 
@@ -146,6 +150,33 @@ Muốn xem waveform: trong GUI thêm tín hiệu `tb_lprnet/dut/u_core/op_idx`, 
 ./fpga/sim/run_iverilog.sh
 ```
 
+### 5.3 Mô phỏng NHIỀU ẢNH và tính độ chính xác
+
+Testbench `tb/tb_lprnet_multi.v` chạy lần lượt N ảnh qua AXI (giống chạy thật), so chuỗi RTL đọc ra với **nhãn trong tên file**
+và in độ chính xác (đúng bao nhiêu ảnh / tổng số ảnh), đồng thời kiểm tra RTL có khớp mô hình Python không.
+
+1. Tạo dữ liệu (tối đa 64 ảnh; mỗi ảnh mô phỏng mất vài phút nên nên dùng 5–20 ảnh):
+   ```bash
+   cd fpga/python
+   ```
+   ```bash
+   python make_test_set.py --image_dir <thư mục ảnh test đã cắt> --num 10
+   ```
+   Script in luôn độ chính xác *mong đợi* (mô hình số nguyên – RTL phải ra đúng số này) và ghi
+   `mem/test_set_image.mem`, `mem/test_set_info.mem`, `mem/test_set_names.txt` (bảng số thứ tự ↔ tên file).
+2. Chạy mô phỏng:
+   * Vivado: `vivado -mode batch -source sim_only.tcl -tclargs multi` (trong `fpga/vivado`).
+     Trong project đầy đủ: chuột phải `tb_lprnet_multi` trong *Simulation Sources* → **Set as Top** → Run Simulation.
+   * Icarus: `./fpga/sim/run_iverilog.sh multi`
+3. Kết quả:
+   ```
+   [MULTI] 0: RTL=30A12345  NHAN=30A12345  DUNG  (khop Python)  | dung 1/1
+   [MULTI] 1: RTL=51F1234   NHAN=51F12345  SAI   (khop Python)  | dung 1/2
+   ...
+   [MULTI] Do chinh xac       : 9/10 = 90.00 %
+   [MULTI] RTL khop mo hinh Python: 10/10
+   ```
+
 ## 6. Bước 4 – Tạo project Vivado và build bitstream cho ZCU104
 
 Yêu cầu: Vivado 2022.1 trở lên (script viết theo API Tcl chuẩn, **chưa được chạy thử trên Vivado thật** – phần RTL đã được kiểm tra bằng mô phỏng) có cài board file ZCU104
@@ -198,6 +229,39 @@ Kiểm tra `output/timing_summary.rpt`: WNS phải ≥ 0. Nếu âm, giảm cloc
    Mong doi: 30A12345  (mo hinh so nguyen tren PC)
    Thoi gian PL: 16xxxxx chu ky = 16xxx us @100MHz
    ```
+
+### Cách C – Gửi ảnh từ máy tính qua UART (không cần PYNQ, không cần mạng)
+
+Cổng USB-UART của ZCU104 nối vào **UART0 của PS (ARM)**, không nối trực tiếp vào PL. Vì vậy chương trình bare-metal
+`sw/baremetal_uart/main_uart.c` chạy trên ARM làm cầu nối: nhận ảnh từ UART → ghi vào bộ tăng tốc qua AXI → gửi kết quả về.
+
+1. **Trên board (Vitis):** tạo platform + application "Hello World" như Cách B, nhưng thay `helloworld.c` bằng
+   `sw/baremetal_uart/main_uart.c` (không cần `test_image.h`). Đặt board ở JTAG boot, **Run As → Launch Hardware**.
+   Nếu mở terminal sẽ thấy dòng `LPRNET READY`. **Đóng terminal** (của Vitis/PuTTY) trước khi chạy script ở bước 2,
+   vì một cổng COM chỉ một chương trình dùng được.
+   (Muốn board tự chạy khi bật nguồn: tạo boot image `BOOT.BIN` trong Vitis và boot từ thẻ SD.)
+2. **Trên máy tính:** `pip install pyserial opencv-python numpy`, rồi:
+   ```bash
+   python fpga/sw/uart/lprnet_uart.py --port COM5 --image D:\anh\30A12345.jpg
+   ```
+   ```bash
+   python fpga/sw/uart/lprnet_uart.py --port COM5 --image_dir D:\anh\test --compare
+   ```
+   * `COM5`: thay bằng cổng của board. ZCU104 tạo 4 cổng COM (Device Manager → Ports); UART0 thường là cổng
+     **có số nhỏ thứ hai**. Nếu báo timeout, thử cổng khác.
+   * Với `--image_dir`: in từng ảnh và cuối cùng là **tổng số ảnh, đúng, sai, độ chính xác (%)**, danh sách ảnh sai
+     – giống `evaluate_LPRNet_elec.py`.
+   * `--compare`: so thêm với mô hình số nguyên trên PC (`fpga/mem/lprnet_q.pkl` phải cùng bộ trọng số với bitstream).
+   * Tốc độ: 115200 baud ≈ 0,6 s/ảnh (truyền 6768 byte); phần tính trên FPGA chỉ ~16 ms.
+3. Giao thức (nếu muốn tự viết phần mềm khác): gửi `LPRI` + 6768 byte (pixel `h·94+w`, mỗi pixel B,G,R) + 1 byte checksum
+   (tổng các byte mod 256); board trả `RES <len> <c0> … <cycles>` (chỉ số ký tự trong bảng `CHARS`) hoặc `ERR …`.
+
+### Nhiều ảnh + độ chính xác trên board
+
+* PYNQ: `sudo python3 lprnet_zcu104.py --image_dir ./test` (Cách A).
+* UART: `python lprnet_uart.py --port COMx --image_dir <thư mục>` (Cách C).
+
+Cả hai lấy nhãn từ tên file và in độ chính xác = số ảnh đúng cả biển / tổng số ảnh có nhãn.
 
 ## 8. Bản đồ thanh ghi AXI4-Lite (base 0xA000_0000)
 

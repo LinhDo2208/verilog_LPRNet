@@ -14,7 +14,7 @@ Hướng dẫn *cách chạy* từng bước nằm trong [`README.md`](README.md
 3. [Bố cục dữ liệu trong bộ nhớ](#3-bố-cục-dữ-liệu-trong-bộ-nhớ)
 4. [Các file Verilog (`fpga/rtl`, `fpga/tb`)](#4-các-file-verilog)
    - 4.1 `lprnet_axi_top.v` · 4.2 `lprnet_core.v` · 4.3 `lprnet_op_rom.v` · 4.4 `lprnet_conv_engine.v`
-   - 4.5 `lprnet_pool_engine.v` · 4.6 `lprnet_head.v` · 4.7 `lprnet_mem.v` · 4.8 `tb_lprnet.v`
+   - 4.5 `lprnet_pool_engine.v` · 4.6 `lprnet_head.v` · 4.7 `lprnet_mem.v` · 4.8 `tb_lprnet.v` · 4.9 `tb_lprnet_multi.v`
 5. [Các file Python (`fpga/python`, `run_logger.py`, `fpga/sw/pynq`)](#5-các-file-python)
 6. [Script Vivado (`fpga/vivado`)](#6-script-vivado)
 7. [Phần mềm trên board (`fpga/sw`)](#7-phần-mềm-trên-board)
@@ -394,6 +394,18 @@ Head chạy khoảng 27 nghìn chu kỳ (< 2% tổng thời gian), nên được
 6. So từng giá trị với `test_expected.mem`; in tối đa 10 chỗ sai, cuối cùng in **PASS** hoặc **FAIL: n loi**.
 7. `#200_000_000` (200 ms mô phỏng) là giới hạn an toàn để không chạy mãi nếu thiết kế bị treo.
 
+### 4.9 `tb/tb_lprnet_multi.v` – testbench nhiều ảnh + độ chính xác
+
+* Tham số `MAX_IMG = 64` (phải bằng `MAX_IMG` trong `make_test_set.py`). Hai mảng: `img[MAX_IMG·2256]` (pixel) và
+  `info[1 + MAX_IMG·38]` (dòng 0 = N; mỗi ảnh 38 dòng: độ dài nhãn, 18 ký tự nhãn, độ dài chuỗi mong đợi, 18 ký tự mong đợi).
+  Độ dài nhãn = `ffffffff` nghĩa là tên file không phải nhãn hợp lệ → ảnh đó không tính vào độ chính xác.
+* Với mỗi ảnh k: ghi 2256 pixel qua AXI → `CTRL = 1` → chờ `done` → đọc số chu kỳ, độ dài chuỗi, các ký tự vào `got[]`.
+* So sánh hai lần:
+  - `same_lab`: chuỗi RTL == nhãn (cùng độ dài và từng ký tự) → cộng `n_ok`. **Độ chính xác = n_ok / n_lab.**
+  - `same_exp`: chuỗi RTL == kết quả mô hình số nguyên Python → cộng `n_match` (phải bằng N; nếu không là RTL có lỗi).
+* Hàm `ch` đổi chỉ số → ký tự ASCII (`Đ` in là `DD`) để in chuỗi dễ đọc. Cuối cùng in tổng kết và số chu kỳ trung bình.
+* Cùng task `axi_write/axi_read` như `tb_lprnet.v`, nên đường đi dữ liệu giống hệt khi ARM điều khiển trên board.
+
 ---
 
 ## 5. Các file Python
@@ -499,6 +511,24 @@ Ghi log mỗi lần chạy script:
   argmax, số chu kỳ; tuỳ chọn đọc logits (đổi `uint32 → int32`). Đo riêng thời gian nạp ảnh và thời gian chạy.
 * `main()`: nhận `--image` / `--image_dir`, in kết quả, tính độ chính xác nếu tên file là nhãn. Có ghi log qua `run_logger`.
 
+### 5.8 `python/make_test_set.py` – dữ liệu cho testbench nhiều ảnh
+
+Lấy tối đa `--num` ảnh (≤ 64) trong `--image_dir` (sắp theo tên), với mỗi ảnh: `prepare_image`, ghi 2256 pixel vào
+`test_set_image.mem`; tách nhãn từ tên file (`label_of`), đổi sang chỉ số `CHARS` (nhãn có ký tự lạ hoặc dài > 18 → không hợp lệ);
+chạy `run_int` để có chuỗi mong đợi. Ghi `test_set_info.mem` theo đúng định dạng ở 4.9 và `test_set_names.txt`
+(số thứ tự, tên file, nhãn, kết quả int8). In ra độ chính xác mong đợi – RTL phải cho đúng con số này.
+
+### 5.9 `sw/uart/lprnet_uart.py` – gửi ảnh qua UART từ máy tính
+
+* `prepare()`: giống lúc train (BGR, ghép 2 dòng, resize 94×24).
+* Lớp `Board`: mở cổng bằng `pyserial`; `run(img)` gửi `b'LPRI'` + `img.tobytes()` (numpy lưu theo `h, w, kênh` nên đúng thứ tự
+  pixel `h·94+w`, mỗi pixel B,G,R) + 1 byte checksum. Sau đó đọc từng dòng: bỏ qua dòng lạ (`LPRNET READY`),
+  `RES ...` → tách độ dài, các chỉ số ký tự và số chu kỳ; `ERR ...` → báo lỗi; quá thời gian → `TimeoutError`.
+* `main()`: gom danh sách ảnh (`--image`, `--image_dir` quét cả thư mục con, `--limit`), chạy từng ảnh, so với nhãn,
+  tuỳ chọn `--compare` chạy `lprnet_fpga.run_int` trên PC để kiểm tra board có ra đúng như mô hình không.
+  Cuối cùng in tổng số ảnh, số đúng/sai, **độ chính xác**, số ảnh khớp PC và danh sách ảnh sai. Có ghi log qua `run_logger`.
+* Đã kiểm tra bằng một "board giả" (chương trình Python giả lập giao thức qua cổng serial ảo): đúng giao thức, tính đúng độ chính xác.
+
 ---
 
 ## 6. Script Vivado
@@ -533,6 +563,14 @@ Biến `OUT`, `MEM` để đổi thư mục build/thư mục dữ liệu.
   `Xil_Out32/Xil_In32` đọc/ghi thanh ghi ở `0xA000_0000`; kiểm tra ID → ghi ảnh từ `test_image.h` → start → chờ done →
   in chuỗi, chuỗi mong đợi, số chu kỳ và argmax qua UART bằng `xil_printf`.
 * `sw/baremetal/test_image.h` – sinh bởi `make_test_vector.py` (ảnh test hiện tại).
+* `sw/baremetal_uart/main_uart.c` – cầu nối UART ↔ bộ tăng tốc (USB-UART của ZCU104 nối vào UART0 của PS, không nối vào PL,
+  nên phải có chương trình trên ARM nhận dữ liệu):
+  - Khởi động: kiểm tra ID, in `LPRNET READY`.
+  - Vòng lặp vô hạn: đọc từng byte bằng `XUartPs_RecvByte` (chờ vô hạn) cho tới khi gặp đủ chuỗi đồng bộ `LPRI`
+    (có xử lý trường hợp byte rác chen giữa); sau đó đọc 3 byte/pixel bằng `rx_byte_timeout` (đọc thanh ghi FIFO khi
+    `XUartPs_IsReceiveData`, bỏ cuộc sau vài giây nếu PC ngừng gửi) và **ghi ngay pixel vào PL** (`0x8000 + 4p`), đồng thời cộng checksum.
+  - Kiểm tra checksum → `CTRL = 1` → chờ `done` → `xil_printf("RES len c0 c1 ... cycles")`.
+  - Tốc độ nhận: UART 115200 baud ≈ 11,5 KB/s, mỗi byte đến cách nhau ~87 µs, ghi AXI chỉ mất ~0,1 µs nên FIFO 64 byte không bị tràn.
 
 ---
 
@@ -546,6 +584,7 @@ Biến `OUT`, `MEM` để đổi thư mục build/thư mục dữ liệu.
 | `mem/lprnet_head_p.mem` | 64 dòng × 16 hex – HB, Kfix, SH |
 | `mem/lprnet_q.pkl` | toàn bộ tham số lượng tử hoá (để Python chạy lại `run_int`) |
 | `mem/test_image.mem`, `mem/test_expected.mem` | dữ liệu cho testbench (ảnh `11U69436_0058.jpg`) |
+| `mem/test_set_image.mem`, `mem/test_set_info.mem`, `mem/test_set_names.txt` | dữ liệu cho testbench nhiều ảnh (3 ảnh giả mẫu) |
 | `test_images/synthetic/*.jpg` | 10 ảnh biển số giả để thử |
 
 ⚠️ Bộ `.mem` hiện tại được calibration bằng **ảnh giả** – hãy chạy lại `export_fpga.py` với ảnh train thật.
