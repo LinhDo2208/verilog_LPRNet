@@ -176,6 +176,8 @@ và in độ chính xác (đúng bao nhiêu ảnh / tổng số ảnh), đồng 
    [MULTI] Do chinh xac       : 9/10 = 90.00 %
    [MULTI] RTL khop mo hinh Python: 10/10
    ```
+   Cảnh báo `$readmemh ... Not enough words in the file` là bình thường (mảng trong testbench dành sẵn cho 64 ảnh,
+   file chỉ chứa N ảnh).
 
 ## 6. Bước 4 – Tạo project Vivado và build bitstream cho ZCU104
 
