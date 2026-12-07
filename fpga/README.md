@@ -1,0 +1,224 @@
+# LPRNet trên FPGA ZCU104 (Verilog)
+
+Thư mục này chứa bộ tăng tốc phần cứng viết bằng **Verilog-2001** cho đúng model LPRNet trong repo
+(`LPRNet.py`, trọng số `weights_vn_100epochs_1batch/Best_LPRNet_model.pth`, 38 lớp ký tự gồm cả `Đ`).
+Toàn bộ mạng (backbone + global context + container + mean + argmax + giải mã CTC) chạy trên PL.
+ARM (PS) chỉ ghi ảnh biển số **đã cắt** vào PL qua AXI4-Lite và đọc chuỗi kết quả.
+
+```
+ ảnh biển số đã cắt ──► (PS: ghép 2 dòng, resize 94x24, BGR) ──AXI4-Lite──► lprnet_axi_top (PL, 100 MHz)
+                                                                            │  conv / maxpool / global-context
+                                                                            ▼
+                                     chuỗi biển số, argmax 18 bước, logits 38x18  ◄── đọc qua AXI4-Lite
+```
+
+## 1. Cấu trúc thư mục
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `rtl/lprnet_axi_top.v` | Top AXI4-Lite (đưa vào Block Design của Vivado) |
+| `rtl/lprnet_core.v` | Bộ điều khiển tuần tự + bộ nhớ + nối các engine |
+| `rtl/lprnet_conv_engine.v` | Engine tích chập tổng quát: 16 kênh ra × 8 kênh vào = 128 MAC/chu kỳ, requant int32→uint8 |
+| `rtl/lprnet_pool_engine.v` | MaxPool3d (lấy kênh cách `sd`) và tổng cửa sổ AvgPool cho global context |
+| `rtl/lprnet_head.v` | Chuẩn hoá `f/mean(f²)`, conv 1×1 container, mean theo H, argmax, giải mã CTC |
+| `rtl/lprnet_op_rom.v` | Bảng 24 lệnh (layer) – **sinh tự động** từ Python |
+| `rtl/lprnet_mem.v` | RAM/ROM (URAM cho feature map, BRAM cho trọng số) |
+| `tb/tb_lprnet.v` | Testbench: nạp ảnh qua AXI, chạy, so sánh bit-exact với Python |
+| `python/lprnet_fpga.py` | Mô hình số nguyên **bit-exact** với RTL + lượng tử hoá + xuất `.mem` |
+| `python/export_fpga.py` | Lượng tử hoá `.pth` → các file `.mem` trong `mem/` |
+| `python/make_test_vector.py` | Ảnh đã cắt → `test_image.mem`, `test_expected.mem`, `sw/baremetal/test_image.h` |
+| `python/gen_op_rom.py` | Sinh lại `rtl/lprnet_op_rom.v` |
+| `python/make_synthetic_plates.py` | Tạo ảnh biển số giả (chỉ để thử luồng khi chưa có dữ liệu) |
+| `mem/` | Trọng số đã lượng tử hoá (`lprnet_*.mem`), ảnh test và kết quả mong đợi |
+| `vivado/create_project.tcl` | Tạo project Vivado + Block Design ZCU104 (+ build nếu thêm `-tclargs build`) |
+| `vivado/build.tcl` | Synthesis → Implementation → Bitstream → `.bit/.hwh/.xsa` |
+| `vivado/sim_only.tcl` | Project nhỏ chỉ để mô phỏng bằng Vivado Simulator |
+| `sim/run_iverilog.sh` | Mô phỏng bằng Icarus Verilog (miễn phí) |
+| `sw/pynq/lprnet_zcu104.py` | Chạy trên board bằng PYNQ: đọc ảnh jpg/png bất kỳ |
+| `sw/baremetal/main.c` | Chạy trên board bằng Vitis bare-metal (ảnh nhúng trong `test_image.h`) |
+
+## 2. Kiến trúc phần cứng
+
+### 2.1 Các lệnh (layer) mà bộ điều khiển chạy
+
+| # | Lệnh | Kích thước ra | Ghi chú |
+|---|---|---|---|
+| 0 | CONV 3×3, 3→64 (+BN+ReLU) | 64×22×92 | ảnh vào int8 (`p-128`) |
+| 1 | GCPOOL nhánh 0 (AvgPool 5×5/5) | 64×4×18 | → bộ nhớ global context |
+| 2 | MAXPOOL (1,3,3)/(1,1,1) | 64×20×90 | |
+| 3–6 | small_basic_block 64→128 (+BN+ReLU) | 128×20×90 | 4 conv: 1×1, 3×1, 1×3, 1×1 |
+| 7 | GCPOOL nhánh 1 (5×5/5) | 128×4×18 | |
+| 8 | MAXPOOL (1,3,3)/(2,1,2) | 64×18×44 | lấy kênh chẵn |
+| 9–12 | small_basic_block 64→256 | 256×18×44 | |
+| 13–16 | small_basic_block 256→256 | 256×18×44 | |
+| 17 | GCPOOL nhánh 2 (AvgPool (4,10)/(4,2)) | 256×4×18 | |
+| 18 | MAXPOOL (1,3,3)/(4,1,2) | 64×16×21 | lấy kênh cách 4 |
+| 19 | CONV 1×4, 64→256 (+BN+ReLU) | 256×16×18 | |
+| 20 | CONV 13×1, 256→38 (+BN+ReLU) | 38×4×18 | |
+| 21 | GCPOOL nhánh 3 (không pool) | 38×4×18 | |
+| 22 | HEAD | 38×18 logits | chuẩn hoá, conv 1×1, mean H, argmax, CTC |
+
+Dropout bị bỏ (chế độ eval). BatchNorm được gộp vào conv đứng trước (với `small_basic_block` thì gộp vào conv 1×1 cuối khối – hợp lệ vì giữa chúng không có phi tuyến).
+
+### 2.2 Số học (int8)
+
+* Trọng số conv: int8 đối xứng theo từng kênh ra. Activation: uint8 theo từng lớp (sau ReLU luôn ≥ 0).
+* Ảnh vào: phần cứng tự tính `q = p − 128`; giá trị thật `(q+0.5)/128` = `(p−127.5)·0.0078125` như lúc train (phần `+0.5` gộp vào bias).
+* Requant: `out = clamp(((acc + bias)·M + 2^(S−1)) >>> S, 0, 255)` – `M` 15 bit, `S` theo từng kênh.
+* Global context: vì conv 1×1 container là tuyến tính nên
+  `logit[c,w] = b[c] + Σ_g K_g/SS_g · Σ_h Σ_k W[c,k]·A_g[k,h,w]`, với `A_g` là tổng cửa sổ (số nguyên) và
+  `SS_g = Σ A_g²`. Phần cứng dùng 4 phép chia 64/48 bit (`R_g = Kfix_g / SS_g`) – đúng ý nghĩa
+  `f / mean(f²)` theo **từng ảnh**.
+* Mô hình Python `python/lprnet_fpga.py::run_int()` làm **y hệt** từng bước trên, testbench kiểm tra RTL khớp
+  bit-exact với nó (logits, argmax, chuỗi).
+
+### 2.3 Hiệu năng & tài nguyên (ước lượng)
+
+* ~1,62 triệu chu kỳ / ảnh → **≈ 16 ms @ 100 MHz** (chỉ phần PL; thời gian ghi ảnh qua AXI-Lite tính riêng).
+* Bộ nhớ: 2 feature map 32768×64 bit (16 URAM), trọng số 2692×1024 bit + head (~100 BRAM36),
+  global context 4464×128 bit, logits 1152×32 bit. XCZU7EV có 312 BRAM36 + 96 URAM → dư nhiều.
+* Phép nhân: 128 MAC 8×9 bit cho conv, 128 MAC 8×16 bit cho head, 16 nhân 32×16 cho requant.
+
+## 3. Bước 1 – Lượng tử hoá model và xuất trọng số (trên PC)
+
+Cài đặt: `pip install torch numpy opencv-python imutils`
+
+> **Quan trọng:** các file trong `mem/` hiện tại được calibration bằng **ảnh biển số giả** (do repo không có dữ liệu),
+> chỉ để kiểm tra luồng chạy. Bạn hãy chạy lại bước này với **ảnh train thật** để có độ chính xác tốt.
+
+```bash
+cd fpga/python
+python export_fpga.py --weights ../../weights_vn_100epochs_1batch/Best_LPRNet_model.pth \
+       --calib_dir <thư mục ảnh train> --num_calib 300 \
+       --eval_dir <thư mục ảnh test> --out_dir ../mem
+```
+
+Script in ra: ngưỡng activation từng lớp, tham số head, và nếu có `--eval_dir` thì in
+độ chính xác **float (PyTorch)** và **int8 (= kết quả FPGA)** trên tập test (nhãn lấy từ tên file như các script khác của repo).
+Có thể thử `--percentile 100` (dùng max) hoặc `99.99` rồi chọn cái cho độ chính xác int8 tốt nhất.
+
+Mỗi lần export lại thì phải **build lại bitstream** (trọng số nằm trong BRAM của bitstream).
+Nếu sửa bảng `OPS` trong `lprnet_fpga.py` thì chạy `python gen_op_rom.py` để sinh lại `rtl/lprnet_op_rom.v`.
+
+## 4. Bước 2 – Tạo dữ liệu test từ một ảnh biển số đã cắt
+
+```bash
+cd fpga/python
+python make_test_vector.py --image <ảnh_biển_số.jpg>
+```
+
+Script xử lý giống hệt lúc train (ghép biển 2 dòng thành 1 dải, resize 94×24, giữ thứ tự BGR của OpenCV), in ra kết quả của
+model float và model số nguyên, rồi ghi:
+* `mem/test_image.mem` – 2256 pixel `{00,R,G,B}` cho testbench,
+* `mem/test_expected.mem` – kết quả mong đợi (argmax, chuỗi, logits),
+* `sw/baremetal/test_image.h` – ảnh dạng mảng C cho chương trình bare-metal.
+
+## 5. Bước 3 – Mô phỏng
+
+### 5.1 Vivado Simulator (xsim)
+
+```bash
+cd fpga/vivado
+vivado -mode batch -source sim_only.tcl      # chạy và in kết quả ra console
+vivado -mode gui   -source sim_only.tcl      # mở GUI để xem waveform
+```
+Hoặc trong project đầy đủ (mục 6): **Flow Navigator → Run Simulation → Run Behavioral Simulation** (top mô phỏng là `tb_lprnet`,
+các file `.mem` đã được add vào project nên Vivado tự chép vào thư mục mô phỏng).
+
+Kết quả mong đợi trên console (mất khoảng 10–20 phút vì mô phỏng ~1,6 triệu chu kỳ):
+```
+[TB] ID = 4c505231
+[TB] Nap anh 94x24 (2256 pixel) qua AXI ...
+[TB] Xong sau 16xxxxx chu ky (16.xx ms @100 MHz)
+[TB] BIEN SO = ...
+[TB] argmax: ...
+[TB] PASS: logits/argmax/chuoi khop bit-exact voi mo hinh Python
+```
+Muốn xem waveform: trong GUI thêm tín hiệu `tb_lprnet/dut/u_core/op_idx`, `.../u_conv/*`… trước khi `run all`
+(hoặc giảm thời gian bằng cách chỉ quan sát vài lớp đầu).
+
+### 5.2 Icarus Verilog (tuỳ chọn, miễn phí)
+
+```bash
+./fpga/sim/run_iverilog.sh
+```
+
+## 6. Bước 4 – Tạo project Vivado và build bitstream cho ZCU104
+
+Yêu cầu: Vivado 2022.1 trở lên (script viết theo API Tcl chuẩn, **chưa được chạy thử trên Vivado thật** – phần RTL đã được kiểm tra bằng mô phỏng) có cài board file ZCU104
+(Vivado → Tools → Settings → Board Repository / Xilinx Board Store).
+
+```bash
+cd fpga/vivado
+vivado -mode batch -source create_project.tcl -tclargs build
+```
+Script sẽ:
+1. Tạo project `vivado/lprnet_zcu104` với part `xczu7ev-ffvc1156-2-e` (board ZCU104),
+2. Tạo Block Design: **Zynq UltraScale+ MPSoC** (preset ZCU104, `pl_clk0` = 100 MHz, `M_AXI_HPM0_FPD`, `pl_ps_irq0`)
+   → AXI SmartConnect → `lprnet_axi_top` (module reference), địa chỉ **0xA000_0000**, 64 KB,
+3. Synthesis, Implementation, tạo bitstream, rồi chép ra `vivado/output/`:
+   `lprnet.bit`, `lprnet.hwh` (cho PYNQ), `lprnet_zcu104.xsa` (cho Vitis), báo cáo timing/tài nguyên.
+
+Bỏ `-tclargs build` nếu chỉ muốn tạo project rồi mở GUI (`vivado vivado/lprnet_zcu104/lprnet_zcu104.xpr`)
+và tự bấm **Generate Bitstream**, sau đó **File → Export → Export Hardware (include bitstream)**.
+
+Kiểm tra `output/timing_summary.rpt`: WNS phải ≥ 0. Nếu âm, giảm clock PL
+(`CONFIG.PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ` trong `create_project.tcl`, ví dụ 75) rồi build lại.
+
+## 7. Bước 5 – Chạy thật trên board ZCU104
+
+### Cách A – PYNQ (khuyên dùng: đưa ảnh jpg/png bất kỳ)
+
+1. Ghi image PYNQ cho ZCU104 (http://www.pynq.io/boards.html) vào thẻ SD, đặt switch SW6 boot từ SD, cắm mạng, bật board.
+2. Chép lên board (ví dụ `scp` vào `/home/xilinx/lprnet/`): `vivado/output/lprnet.bit`, `vivado/output/lprnet.hwh`
+   (2 file **cùng tên**), `sw/pynq/lprnet_zcu104.py` và các ảnh biển số đã cắt.
+3. Trên board:
+   ```bash
+   cd /home/xilinx/lprnet
+   sudo python3 lprnet_zcu104.py --image 30A12345.jpg
+   sudo python3 lprnet_zcu104.py --image_dir ./test          # cả thư mục, tính độ chính xác nếu tên file là nhãn
+   sudo python3 lprnet_zcu104.py --image 30A12345.jpg --logits   # in thêm ma trận logits 38x18
+   ```
+   Kết quả in ra phải giống `python make_test_vector.py --image ...` trên PC (mô hình số nguyên).
+
+### Cách B – Vitis bare-metal (ảnh nhúng sẵn trong chương trình)
+
+1. `python make_test_vector.py --image <ảnh>` để tạo `sw/baremetal/test_image.h`.
+2. Vitis: **Create Platform** từ `vivado/output/lprnet_zcu104.xsa` (OS standalone, `psu_cortexa53_0`),
+   tạo **Application "Hello World"** trên platform đó, thay `helloworld.c` bằng `sw/baremetal/main.c`,
+   chép `test_image.h` vào thư mục `src`.
+3. Đặt SW6 về chế độ **JTAG boot**, cắm cáp USB JTAG/UART, mở terminal 115200 baud (cổng UART thứ nhất),
+   **Run As → Launch Hardware**. Terminal in ra:
+   ```
+   === LPRNet tren FPGA ZCU104 ===
+   Bien so : 30A12345
+   Mong doi: 30A12345  (mo hinh so nguyen tren PC)
+   Thoi gian PL: 16xxxxx chu ky = 16xxx us @100MHz
+   ```
+
+## 8. Bản đồ thanh ghi AXI4-Lite (base 0xA000_0000)
+
+| Offset | R/W | Ý nghĩa |
+|---|---|---|
+| `0x0000` | W | CTRL: bit0 = start (tự xoá) |
+| `0x0004` | R | STATUS: bit0 = busy, bit1 = done |
+| `0x0008` | R | Số chu kỳ clock của lần chạy gần nhất |
+| `0x000C` | R | Số ký tự của biển số đã giải mã |
+| `0x0010` | R | ID = `0x4C505231` ("LPR1") |
+| `0x0100 + 4·i` | R | Ký tự thứ i (chỉ số trong bảng `CHARS`: 0–9, A…, `34=I`, `35=O`, `36=Đ`) |
+| `0x0200 + 4·t` | R | argmax tại bước t (0..17), `37` = blank |
+| `0x2000 + 4·(t·64 + c)` | R | logit int32 của lớp c tại bước t (tỉ lệ 2^L, xem `lprnet_q.pkl`) |
+| `0x8000 + 4·p` | W | pixel p = h·94 + w, dữ liệu `{8'h00, R, G, B}` (0..255) |
+
+Chỉ ghi ảnh khi STATUS.busy = 0. Ngắt `irq_done` (mức cao khi done) được nối vào `pl_ps_irq0`.
+
+## 9. Lưu ý / xử lý sự cố
+
+* **Độ chính xác int8**: khác biệt float↔int8 phụ thuộc dữ liệu calibration – luôn dùng ảnh thật (mục 3).
+  Kiểm tra bằng `--eval_dir`; mô hình Python cho kết quả giống hệt FPGA nên số in ra chính là độ chính xác trên board.
+* **Không tìm thấy file .mem khi synthesis / mô phỏng**: các file `lprnet_*.mem` phải được add vào project
+  (script đã làm). Nếu đổi vị trí, sửa đường dẫn trong `create_project.tcl`.
+* **URAM**: feature map dùng `(* ram_style = "ultra" *)`; nếu Vivado báo lỗi suy ra URAM, đổi thành `"block"` trong
+  `rtl/lprnet_mem.v` (vẫn đủ BRAM trên XCZU7EV).
+* **Biển 2 dòng**: phải ghép 2 dòng thành 1 dải ngang trước khi resize (các script đã làm, giống `merge_two_lines` lúc train).
+* **Ảnh vào phải là biển số đã cắt**: thiết kế không có bước phát hiện biển số.

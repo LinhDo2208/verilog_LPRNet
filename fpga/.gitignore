@@ -1,0 +1,8 @@
+vivado/lprnet_zcu104/
+vivado/lprnet_sim/
+vivado/output/
+vivado/.Xil/
+vivado/*.jou
+vivado/*.log
+sim/build/
+python/__pycache__/
