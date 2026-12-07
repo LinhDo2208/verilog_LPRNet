@@ -32,6 +32,8 @@ try:
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 except Exception:
     pass
+import run_logger
+run_logger.start()   # ghi log vao ./logs
 BLANK = len(CHARS) - 1
 
 p = argparse.ArgumentParser()

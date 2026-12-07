@@ -29,6 +29,7 @@ ARM (PS) chỉ ghi ảnh biển số **đã cắt** vào PL qua AXI4-Lite và đ
 | `python/make_test_vector.py` | Ảnh đã cắt → `test_image.mem`, `test_expected.mem`, `sw/baremetal/test_image.h` |
 | `python/gen_op_rom.py` | Sinh lại `rtl/lprnet_op_rom.v` |
 | `python/make_synthetic_plates.py` | Tạo ảnh biển số giả (chỉ để thử luồng khi chưa có dữ liệu) |
+| `../run_logger.py` | Ghi log mỗi lần chạy script Python vào `logs/` (mục 9) |
 | `mem/` | Trọng số đã lượng tử hoá (`lprnet_*.mem`), ảnh test và kết quả mong đợi |
 | `vivado/create_project.tcl` | Tạo project Vivado + Block Design ZCU104 (+ build nếu thêm `-tclargs build`) |
 | `vivado/build.tcl` | Synthesis → Implementation → Bitstream → `.bit/.hwh/.xsa` |
@@ -171,7 +172,7 @@ Kiểm tra `output/timing_summary.rpt`: WNS phải ≥ 0. Nếu âm, giảm cloc
 
 1. Ghi image PYNQ cho ZCU104 (http://www.pynq.io/boards.html) vào thẻ SD, đặt switch SW6 boot từ SD, cắm mạng, bật board.
 2. Chép lên board (ví dụ `scp` vào `/home/xilinx/lprnet/`): `vivado/output/lprnet.bit`, `vivado/output/lprnet.hwh`
-   (2 file **cùng tên**), `sw/pynq/lprnet_zcu104.py` và các ảnh biển số đã cắt.
+   (2 file **cùng tên**), `sw/pynq/lprnet_zcu104.py`, `sw/pynq/run_logger.py` và các ảnh biển số đã cắt.
 3. Trên board:
    ```bash
    cd /home/xilinx/lprnet
@@ -212,7 +213,20 @@ Kiểm tra `output/timing_summary.rpt`: WNS phải ≥ 0. Nếu âm, giảm cloc
 
 Chỉ ghi ảnh khi STATUS.busy = 0. Ngắt `irq_done` (mức cao khi done) được nối vào `pl_ps_irq0`.
 
-## 9. Lưu ý / xử lý sự cố
+## 9. Log khi chạy script Python
+
+Mọi script Python chạy được trong repo (`export_fpga.py`, `make_test_vector.py`, `make_synthetic_plates.py`,
+`gen_op_rom.py`, và các script gốc `quantize_steps.py`, `infer_int8.py`, `evaluate_LPRNet_elec.py`, `get_info.py`,
+`data/load_data_elec.py`) đều tự ghi log qua `run_logger.py` ở thư mục gốc repo:
+
+* File log: `logs/<tên_script>_<YYYYmmdd_HHMMSS>.log` (ở thư mục gốc repo, dù chạy script từ thư mục nào).
+* Nội dung: lệnh chạy đầy đủ, thư mục, phiên bản Python, **toàn bộ những gì in ra màn hình** (stdout + stderr,
+  kể cả traceback khi lỗi), thời gian chạy và kết quả `OK` / `LOI - ...`.
+* Trên board PYNQ: chép thêm `sw/pynq/run_logger.py` cùng thư mục với `lprnet_zcu104.py`; log ghi vào `./logs` cạnh script.
+* Đổi thư mục log: đặt biến môi trường `LPRNET_LOG_DIR`; tắt log: `LPRNET_NO_LOG=1`.
+* Thư mục `logs/` nằm trong `.gitignore` (không tự đẩy lên Git).
+
+## 10. Lưu ý / xử lý sự cố
 
 * **Độ chính xác int8**: khác biệt float↔int8 phụ thuộc dữ liệu calibration – luôn dùng ảnh thật (mục 3).
   Kiểm tra bằng `--eval_dir`; mô hình Python cho kết quả giống hệt FPGA nên số in ra chính là độ chính xác trên board.

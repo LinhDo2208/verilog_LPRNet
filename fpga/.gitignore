@@ -6,3 +6,4 @@ vivado/*.jou
 vivado/*.log
 sim/build/
 python/__pycache__/
+sw/pynq/logs/

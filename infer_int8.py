@@ -129,4 +129,6 @@ def main():
 
 
 if __name__ == '__main__':
+    import run_logger
+    run_logger.start()   # ghi log vao ./logs
     main()

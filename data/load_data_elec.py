@@ -114,6 +114,10 @@ def collate_fn(batch):
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import run_logger
+    run_logger.start()   # ghi log vao ./logs
     # Ví dụ sử dụng
     from torch.utils.data import DataLoader
 

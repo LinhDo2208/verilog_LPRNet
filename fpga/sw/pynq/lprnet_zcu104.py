@@ -5,6 +5,7 @@ lprnet_zcu104.py - Chay LPRNet tren FPGA ZCU104 bang PYNQ (Python tren ARM cua b
 Chep vao board (vi du /home/xilinx/lprnet/):
     lprnet.bit, lprnet.hwh   (tu fpga/vivado/output, 2 file PHAI cung ten)
     lprnet_zcu104.py         (file nay)
+    run_logger.py            (ghi log moi lan chay vao ./logs)
     anh bien so da cat (.jpg/.png)
 
 Chay tren board (can quyen root de truy cap PL):
@@ -125,4 +126,7 @@ def main():
 
 
 if __name__ == '__main__':
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import run_logger              # run_logger.py chep cung thu muc voi script nay
+    run_logger.start()             # log ghi vao ./logs canh script
     main()

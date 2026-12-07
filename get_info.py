@@ -1,3 +1,5 @@
+import run_logger
+run_logger.start()   # ghi log vao ./logs
 from torchinfo import summary
 from LPRNet import build_lprnet
 
