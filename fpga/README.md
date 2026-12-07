@@ -12,6 +12,8 @@ ARM (PS) chỉ ghi ảnh biển số **đã cắt** vào PL qua AXI4-Lite và đ
                                      chuỗi biển số, argmax 18 bước, logits 38x18  ◄── đọc qua AXI4-Lite
 ```
 
+> Giải thích chi tiết từng file Verilog/Python: xem [`GIAI_THICH_CODE.md`](GIAI_THICH_CODE.md).
+
 ## 1. Cấu trúc thư mục
 
 | Đường dẫn | Nội dung |
