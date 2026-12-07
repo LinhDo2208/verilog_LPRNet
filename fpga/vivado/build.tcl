@@ -7,7 +7,8 @@
 # Dau ra trong fpga/vivado/output/:
 #   lprnet.bit  lprnet.hwh   -> dung cho PYNQ (2 file phai cung ten)
 #   lprnet_zcu104.xsa        -> dung cho Vitis (chuong trinh bare-metal)
-#   timing_summary.rpt, utilization.rpt
+#   timing_summary.rpt, utilization.rpt, utilization_hier.rpt, power.rpt
+#   (doc tom tat bang: python ../python/report_resources.py)
 # =============================================================================
 set script_dir [file dirname [file normalize [info script]]]
 set proj_name  lprnet_zcu104
@@ -32,6 +33,8 @@ if {[get_property PROGRESS [get_runs impl_1]] ne "100%"} { error "Implementation
 open_run impl_1
 report_timing_summary -file $out_dir/timing_summary.rpt
 report_utilization    -file $out_dir/utilization.rpt
+report_utilization -hierarchical -hierarchical_depth 4 -file $out_dir/utilization_hier.rpt
+report_power          -file $out_dir/power.rpt
 set wns [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -setup]]
 puts "INFO: WNS = $wns ns (am = khong dat timing 100 MHz)"
 

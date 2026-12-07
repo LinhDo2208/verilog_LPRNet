@@ -42,7 +42,8 @@ ARM (PS) chỉ ghi ảnh biển số **đã cắt** vào PL qua AXI4-Lite và đ
 | `sw/pynq/lprnet_zcu104.py` | Chạy trên board bằng PYNQ: đọc ảnh jpg/png bất kỳ |
 | `sw/baremetal/main.c` | Chạy trên board bằng Vitis bare-metal (ảnh nhúng trong `test_image.h`) |
 | `sw/baremetal_uart/main_uart.c` | Bare-metal nhận ảnh qua UART từ máy tính, trả kết quả |
-| `sw/uart/lprnet_uart.py` | Script máy tính gửi ảnh qua UART, tính độ chính xác cho cả thư mục |
+| `sw/uart/lprnet_uart.py` | Script máy tính gửi ảnh qua UART, tính độ chính xác, ghi CSV thời gian/cảm biến từng ảnh |
+| `python/report_resources.py` | Đọc báo cáo tài nguyên/công suất của Vivado, in bảng tóm tắt (mục 10) |
 
 ## 2. Kiến trúc phần cứng
 
@@ -193,7 +194,7 @@ Script sẽ:
 2. Tạo Block Design: **Zynq UltraScale+ MPSoC** (preset ZCU104, `pl_clk0` = 100 MHz, `M_AXI_HPM0_FPD`, `pl_ps_irq0`)
    → AXI SmartConnect → `lprnet_axi_top` (module reference), địa chỉ **0xA000_0000**, 64 KB,
 3. Synthesis, Implementation, tạo bitstream, rồi chép ra `vivado/output/`:
-   `lprnet.bit`, `lprnet.hwh` (cho PYNQ), `lprnet_zcu104.xsa` (cho Vitis), báo cáo timing/tài nguyên.
+   `lprnet.bit`, `lprnet.hwh` (cho PYNQ), `lprnet_zcu104.xsa` (cho Vitis), báo cáo timing/tài nguyên/công suất.
 
 Bỏ `-tclargs build` nếu chỉ muốn tạo project rồi mở GUI (`vivado vivado/lprnet_zcu104/lprnet_zcu104.xpr`)
 và tự bấm **Generate Bitstream**, sau đó **File → Export → Export Hardware (include bitstream)**.
@@ -294,7 +295,65 @@ Mọi script Python chạy được trong repo (`export_fpga.py`, `make_test_vec
 * Đổi thư mục log: đặt biến môi trường `LPRNET_LOG_DIR`; tắt log: `LPRNET_NO_LOG=1`.
 * Thư mục `logs/` nằm trong `.gitignore` (không tự đẩy lên Git).
 
-## 10. Lưu ý / xử lý sự cố
+## 10. Đo tài nguyên, thời gian suy luận, nhiệt độ/điện áp/công suất trên board
+
+**Có trả về máy tính qua UART được.** Sau mỗi ảnh, `main_uart.c` gửi thêm một dòng `STAT ...`; script
+`lprnet_uart.py` in ra màn hình, ghi **file CSV từng ảnh** và **bảng tổng kết** vào `logs/` của repo (kèm log đầy đủ của `run_logger`).
+
+### 10.1 Đo được gì
+
+| Đại lượng | Cách đo | Có trong |
+|---|---|---|
+| Thời gian suy luận từng ảnh | Bộ đếm thời gian của ARM (`XTime_GetTime`) bao quanh: ghi ảnh vào PL → start → done → đọc kết quả. **Không** tính thời gian truyền UART, đọc file, tiền xử lý hay tính độ chính xác | UART, PYNQ |
+| Thời gian tính thuần trên PL | Bộ đếm chu kỳ bên trong PL (thanh ghi `0x08`), 100 MHz → `/100` = µs | UART, PYNQ, mô phỏng |
+| Nhiệt độ PS, PL; VCCINT, VCCAUX, VCCBRAM | Cảm biến SYSMON (AMS) có sẵn trong chip Zynq UltraScale+ | UART (bare-metal), PYNQ (nhiệt độ qua Linux hwmon) |
+| Công suất từng đường nguồn, năng lượng/ảnh | Cảm biến nguồn của board qua `pynq.get_rails()`, đo lúc nghỉ và lúc chạy liên tục | PYNQ (`--power`) |
+| Tài nguyên FPGA (LUT, FF, BRAM, URAM, DSP) | Báo cáo Vivado sau Implementation | Mọi cách (đọc từ file `.rpt`) |
+
+**Về "tài nguyên dùng khi chạy":** tài nguyên FPGA được cố định khi build bitstream – lúc chạy inference số LUT/BRAM/DSP
+không đổi. Vì vậy số liệu chính xác nhất là báo cáo của Vivado: `build.tcl` ghi `vivado/output/utilization.rpt`,
+`utilization_hier.rpt` (riêng khối `lprnet_0`) và `power.rpt` (công suất **ước lượng**). Những gì thay đổi khi chạy
+là thời gian, nhiệt độ, điện áp, công suất – các đại lượng này được đo trực tiếp trên board như bảng trên.
+
+### 10.2 Qua UART (bare-metal)
+
+```bash
+python fpga/sw/uart/lprnet_uart.py --port COM5 --image_dir D:\anh\test --compare
+```
+Mỗi ảnh in dạng:
+```
+[3/200] 30A12345_0001.jpg -> 30A12345  | PL 16.202 ms, infer 16.5 ms (ghi 0.3 + tinh 16.2 + doc 0.0), T_PL 43.8 C | nhan 30A12345 DUNG
+```
+Cuối cùng là độ chính xác, thời gian trung bình/min/max từng bước, số ảnh/giây, nhiệt độ/điện áp và bảng tài nguyên FPGA
+(script tự đọc `fpga/vivado/output/*.rpt`; nếu để chỗ khác dùng `--util_dir <thư mục>`).
+File CSV: `logs/uart_metrics_<ngày_giờ>.csv` (đổi bằng `--csv`), mở được bằng Excel, các cột:
+`idx, file, label, pred, correct, pl_cycles, pl_ms, t_write_us, t_compute_us, t_read_us, t_infer_us, temp_ps_C, temp_pl_C, vccint_V, vccaux_V, vccbram_V`.
+
+Firmware phải là bản `main_uart.c` mới (có dòng `STAT`); bản cũ vẫn chạy được nhưng chỉ có số chu kỳ PL.
+
+### 10.3 Qua PYNQ
+
+```bash
+sudo python3 lprnet_zcu104.py --image_dir ./test --power
+```
+Chép thêm lên board: `sw/pynq/report_resources.py` và các file `vivado/output/utilization.rpt`, `utilization_hier.rpt`,
+`power.rpt` vào cùng thư mục để in bảng tài nguyên. CSV ghi vào `./logs/pynq_metrics_<ngày_giờ>.csv` trên board
+(lấy về máy tính bằng `scp`, WinSCP, hoặc mở qua Jupyter của PYNQ rồi Download).
+`--power` đo 3 giây lúc nghỉ và 3 giây chạy liên tục, in công suất từng đường nguồn và năng lượng tăng thêm cho mỗi ảnh.
+
+### 10.4 Nếu muốn tự lấy số liệu bằng tay
+
+* **Tài nguyên:** trong Vivado mở project → *Open Implemented Design* → **Report Utilization** (tab *Hierarchy* để xem riêng
+  `lprnet_0`); **Report Power** cho công suất ước lượng. Hoặc chạy `python fpga/python/report_resources.py`.
+* **Nhiệt độ/điện áp khi đang chạy:** Vivado *Hardware Manager* → kết nối board qua JTAG → mục **SYSMON** hiển thị nhiệt độ và
+  điện áp trực tiếp (có thể vẽ đồ thị) trong lúc chương trình đang chạy.
+* **Công suất thật:** ngoài PYNQ, có thể dùng đồng hồ đo dòng ở nguồn 12V của board (đo lúc nghỉ và lúc chạy liên tục).
+
+Lưu ý: đọc SYSMON trong `main_uart.c` dùng trực tiếp thanh ghi AMS (`0xFFA50800` PS, `0xFFA50C00` PL); nếu sequencer của
+SYSMON chưa chạy thì nhiệt độ hiện trống/không hợp lý – khi đó dùng Hardware Manager như trên. Phần đo này **chưa được thử
+trên board thật**.
+
+## 11. Lưu ý / xử lý sự cố
 
 * **Độ chính xác int8**: khác biệt float↔int8 phụ thuộc dữ liệu calibration – luôn dùng ảnh thật (mục 3).
   Kiểm tra bằng `--eval_dir`; mô hình Python cho kết quả giống hệt FPGA nên số in ra chính là độ chính xác trên board.

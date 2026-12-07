@@ -529,6 +529,20 @@ chạy `run_int` để có chuỗi mong đợi. Ghi `test_set_info.mem` theo đ�
   Cuối cùng in tổng số ảnh, số đúng/sai, **độ chính xác**, số ảnh khớp PC và danh sách ảnh sai. Có ghi log qua `run_logger`.
 * Đã kiểm tra bằng một "board giả" (chương trình Python giả lập giao thức qua cổng serial ảo): đúng giao thức, tính đúng độ chính xác.
 
+### 5.10 Đo đạc trong `lprnet_uart.py` và `lprnet_zcu104.py`, file `report_resources.py`
+
+* `lprnet_uart.py`: sau dòng `RES`, `Board.run` chờ tối đa 2 s dòng `STAT key=value ...` và tách thành dict số nguyên.
+  `stat_row` đổi đơn vị (m°C → °C, mV → V, chu kỳ → ms) thành một dòng CSV; nhiệt độ `-999999` (cảm biến chưa có dữ liệu) để trống.
+  Mỗi ảnh ghi ngay một dòng vào CSV (`flush` để không mất dữ liệu nếu bị ngắt giữa chừng). Cuối cùng `stats_line` in
+  trung bình/min/max từng cột, thông lượng = số ảnh / tổng thời gian suy luận, rồi gọi `report_resources.summary`.
+* `lprnet_zcu104.py` (PYNQ): `run()` ghi ảnh bằng một lệnh gán vào `mmio.array` (vùng nhớ ánh xạ – nhanh hơn 2256 lần gọi
+  `write`), đo `t_write/t_compute/t_read/t_infer` bằng `time.perf_counter`; `read_temps()` đọc mọi `temp*_input` trong
+  `/sys/class/hwmon`; `measure_power()` lấy mẫu `rails[k].power.value` khi nghỉ và khi gọi `run()` liên tục, in hiệu số và
+  năng lượng/ảnh = công suất tăng thêm / số ảnh mỗi giây.
+* `python/report_resources.py` (bản sao ở `sw/pynq/`): đọc bảng trong `utilization.rpt` (dòng `CLB LUTs`, `CLB Registers`,
+  `Block RAM Tile`, `URAM`, `DSPs`… – cột Used, Available, Util% lấy theo vị trí nên chạy được với nhiều bản Vivado),
+  dòng `lprnet_0` trong `utilization_hier.rpt` và các dòng `Total On-Chip Power`, `Dynamic`, `Device Static` của `power.rpt`.
+
 ---
 
 ## 6. Script Vivado
@@ -570,7 +584,13 @@ Biến `OUT`, `MEM` để đổi thư mục build/thư mục dữ liệu.
     (có xử lý trường hợp byte rác chen giữa); sau đó đọc 3 byte/pixel bằng `rx_byte_timeout` (đọc thanh ghi FIFO khi
     `XUartPs_IsReceiveData`, bỏ cuộc sau vài giây nếu PC ngừng gửi) và **ghi ngay pixel vào PL** (`0x8000 + 4p`), đồng thời cộng checksum.
   - Kiểm tra checksum → `CTRL = 1` → chờ `done` → `xil_printf("RES len c0 c1 ... cycles")`.
-  - Tốc độ nhận: UART 115200 baud ≈ 11,5 KB/s, mỗi byte đến cách nhau ~87 µs, ghi AXI chỉ mất ~0,1 µs nên FIFO 64 byte không bị tràn.
+  - Ảnh được nhận hết vào mảng `img_buf` trong RAM của ARM trước (để thời gian truyền UART không bị tính vào thời gian suy luận),
+    kiểm tra checksum, rồi mới đo: `t0` → ghi 2256 pixel vào PL → `t1` → start, chờ done → `t2` → đọc chuỗi + số chu kỳ → `t3`
+    (`XTime_GetTime`, đổi ra µs bằng `COUNTS_PER_SECOND`).
+  - Đọc SYSMON trực tiếp bằng `Xil_In32` (không dùng driver `xsysmonpsu` để tránh khác biệt API giữa các bản Vitis):
+    nhiệt độ = `code·509,314/65536 − 280,231` (°C), điện áp = `code·3/65536` (V), tính bằng số nguyên 64 bit ra m°C/mV.
+  - Gửi `RES ...` rồi `STAT t_write_us=.. t_compute_us=.. t_read_us=.. t_infer_us=.. pl_cycles=.. temp_ps_mC=.. temp_pl_mC=..
+    vccint_mV=.. vccaux_mV=.. vccbram_mV=..`.
 
 ---
 
