@@ -1,0 +1,169 @@
+PS C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\fpga\vivado> vivado -mode batch -source sim_only.tcl -tclargs multi
+
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 02-dec-2027.
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Tue Dec  8 01:38:39 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim_only.tcl
+# set script_dir [file dirname [file normalize [info script]]]
+# set fpga_dir   [file normalize "$script_dir/.."]
+# set proj_dir   "$script_dir/lprnet_sim"
+# set tb_top     tb_lprnet
+# if {[llength $argv] > 0 && [lindex $argv 0] eq "multi"} { set tb_top tb_lprnet_multi }
+# puts "INFO: testbench = $tb_top"
+INFO: testbench = tb_lprnet_multi
+# create_project lprnet_sim $proj_dir -part xczu7ev-ffvc1156-2-e -force
+create_project: Time (s): cpu = 00:00:16 ; elapsed = 00:00:13 . Memory (MB): peak = 587.445 ; gain = 268.941
+# set_property target_language Verilog [current_project]
+# add_files -norecurse [glob $fpga_dir/rtl/*.v]
+# add_files -fileset sim_1 -norecurse [glob $fpga_dir/tb/*.v]
+# set mems [glob $fpga_dir/mem/*.mem]
+# add_files -fileset sim_1 -norecurse $mems
+# set_property file_type {Memory Initialization Files} [get_files $mems]
+# set_property top $tb_top [get_filesets sim_1]
+# set_property -name {xsim.simulate.runtime} -value {all} -objects [get_filesets sim_1]
+# update_compile_order -fileset sim_1
+# launch_simulation
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Vivado 12-28535] Process started - Tue Dec  8 01:39:01 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'tb_lprnet_multi'
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/AMDDesignTools/2026.1/Vivado/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_lprnet_multi' in fileset 'sim_1'...
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_head_p.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_head_w.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_params.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_weights.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_expected.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_image.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_set_image.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_set_info.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_head_p.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_head_w.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_params.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_weights.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_expected.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_image.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_set_image.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_set_info.mem'
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -prj tb_lprnet_multi_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_axi_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_axi_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_conv_engine.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_conv_engine
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_core.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_core
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_head.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_head
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_mem.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_fmap_ram
+INFO: [VRFC 10-311] analyzing module lprnet_rom
+INFO: [VRFC 10-311] analyzing module lprnet_sdp_ram
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_op_rom.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_op_rom
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_pool_engine.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_pool_engine
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/tb/tb_lprnet_multi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_lprnet_multi
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_lprnet_multi_behav xil_defaultlib.tb_lprnet_multi xil_defaultlib.glbl -log elaborate.log"
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_lprnet_multi_behav xil_defaultlib.tb_lprnet_multi xil_defaultlib.glbl -log elaborate.log 
+INFO: [XSIM 43-3493] Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.lprnet_op_rom
+Compiling module xil_defaultlib.lprnet_fmap_ram
+Compiling module xil_defaultlib.lprnet_rom(DEPTH=2692)
+Compiling module xil_defaultlib.lprnet_rom(AW=7,DEPTH=93,INIT_FI...
+Compiling module xil_defaultlib.lprnet_rom(AW=8,DEPTH=186,INIT_F...
+Compiling module xil_defaultlib.lprnet_sdp_ram
+Compiling module xil_defaultlib.lprnet_sdp_ram(AW=11,DW=32)
+Compiling module xil_defaultlib.lprnet_conv_engine
+Compiling module xil_defaultlib.lprnet_pool_engine
+Compiling module xil_defaultlib.lprnet_head
+Compiling module xil_defaultlib.lprnet_core
+Compiling module xil_defaultlib.lprnet_axi_top
+Compiling module xil_defaultlib.tb_lprnet_multi
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_lprnet_multi_behav
+INFO: [USF-XSim-69] 'elaborate' step finished in '3' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_lprnet_multi_behav -key {Behavioral:sim_1:Functional:tb_lprnet_multi} -tclbatch {tb_lprnet_multi.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_lprnet_multi.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+WARNING: [Wavedata 42-489] Can't add object "/tb_lprnet_multi/img" to the wave window because it has 4620288 bits, which exceeds the display limit of 65536 bits.  To change the display limit, use the command "set_property display_limit <new limit> [current_wave_config]".
+WARNING: [Wavedata 42-489] Can't add object "/tb_lprnet_multi/info" to the wave window because it has 77856 bits, which exceeds the display limit of 65536 bits.  To change the display limit, use the command "set_property display_limit <new limit> [current_wave_config]".
+## run all
+[MULTI] Bat dau mo phong 20 anh
+[MULTI] 0: RTL=36A34676  NHAN=36A34676  DUNG  (khop Python)  | dung 1/1
+[MULTI] 1: RTL=36A34826  NHAN=36A34826  DUNG  (khop Python)  | dung 2/2
+[MULTI] 2: RTL=36A40196  NHAN=36A40196  DUNG  (khop Python)  | dung 3/3
+[MULTI] 3: RTL=36A41286  NHAN=36A41286  DUNG  (khop Python)  | dung 4/4
+[MULTI] 4: RTL=36A43395  NHAN=36A43395  DUNG  (khop Python)  | dung 5/5
+[MULTI] 5: RTL=36A53805  NHAN=36A53805  DUNG  (khop Python)  | dung 6/6
+[MULTI] 6: RTL=36A61218  NHAN=36A61218  DUNG  (khop Python)  | dung 7/7
+[MULTI] 7: RTL=36A62025  NHAN=36A62025  DUNG  (khop Python)  | dung 8/8
+[MULTI] 8: RTL=36A66736  NHAN=36A66736  DUNG  (khop Python)  | dung 9/9
+[MULTI] 9: RTL=36A73603  NHAN=36A73603  DUNG  (khop Python)  | dung 10/10
+[MULTI] 10: RTL=36A76530  NHAN=36A76530  DUNG  (khop Python)  | dung 11/11
+[MULTI] 11: RTL=36A83018  NHAN=36A83018  DUNG  (khop Python)  | dung 12/12
+[MULTI] 12: RTL=36A86132  NHAN=36A86132  DUNG  (khop Python)  | dung 13/13
+[MULTI] 13: RTL=36A98581  NHAN=36A98581  DUNG  (khop Python)  | dung 14/14
+[MULTI] 14: RTL=36AA23088  NHAN=36AA23088  DUNG  (khop Python)  | dung 15/15
+[MULTI] 15: RTL=43A00184  NHAN=43A00184  DUNG  (khop Python)  | dung 16/16
+[MULTI] 16: RTL=43A00184  NHAN=43A00184  DUNG  (khop Python)  | dung 17/17
+[MULTI] 17: RTL=43A00515  NHAN=43A00515  DUNG  (khop Python)  | dung 18/18
+[MULTI] 18: RTL=43A21031  NHAN=43A21031  DUNG  (khop Python)  | dung 19/19
+[MULTI] 19: RTL=43B04169  NHAN=43B04169  DUNG  (khop Python)  | dung 20/20
+[MULTI] ===============================================
+[MULTI] So anh             : 20 (co nhan: 20)
+[MULTI] Do chinh xac       : 20/20 = 100.00 %
+[MULTI] RTL khop mo hinh Python: 20/20
+[MULTI] Trung binh 1620153 chu ky/anh = 16.20 ms @100 MHz
+[MULTI] ===============================================
+$finish called at time : 326151015 ns : File "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/tb/tb_lprnet_multi.v" Line 166
+run: Time (s): cpu = 00:00:24 ; elapsed = 00:12:35 . Memory (MB): peak = 610.809 ; gain = 0.000
+xsim: Time (s): cpu = 00:00:24 ; elapsed = 00:12:37 . Memory (MB): peak = 610.809 ; gain = 14.941
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_lprnet_multi_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for all
+launch_simulation: Time (s): cpu = 00:00:24 ; elapsed = 00:12:46 . Memory (MB): peak = 610.809 ; gain = 23.363
+# puts "INFO: Xem dong \[TB\] / \[MULTI\] ...  o tren (hoac trong $proj_dir/lprnet_sim.sim/sim_1/behav/xsim/simulate.log)"
+INFO: Xem dong [TB] / [MULTI] ...  o tren (hoac trong C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/simulate.log)
+INFO: xsimkernel Simulation Memory Usage: 30152 KB (Peak: 30152 KB), Simulation CPU Usage: 722608 ms
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  8 01:51:47 2026...

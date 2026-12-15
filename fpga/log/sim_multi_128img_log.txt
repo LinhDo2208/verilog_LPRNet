@@ -1,0 +1,275 @@
+PS C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\fpga\vivado> vivado -mode batch -source sim_only.tcl -tclargs multi                                         
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 02-dec-2027.
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Dec 14 17:08:30 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim_only.tcl
+# set script_dir [file dirname [file normalize [info script]]]
+# set fpga_dir   [file normalize "$script_dir/.."]
+# set proj_dir   "$script_dir/lprnet_sim"
+# set tb_top     tb_lprnet
+# if {[llength $argv] > 0 && [lindex $argv 0] eq "multi"} { set tb_top tb_lprnet_multi }
+# puts "INFO: testbench = $tb_top"
+INFO: testbench = tb_lprnet_multi
+# create_project lprnet_sim $proj_dir -part xczu7ev-ffvc1156-2-e -force
+create_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 589.562 ; gain = 269.613
+# set_property target_language Verilog [current_project]
+# add_files -norecurse [glob $fpga_dir/rtl/*.v]
+# add_files -fileset sim_1 -norecurse [glob $fpga_dir/tb/*.v]
+# set mems [glob $fpga_dir/mem/*.mem]
+# add_files -fileset sim_1 -norecurse $mems
+# set_property file_type {Memory Initialization Files} [get_files $mems]
+# set_property top $tb_top [get_filesets sim_1]
+# set_property -name {xsim.simulate.runtime} -value {all} -objects [get_filesets sim_1]
+# update_compile_order -fileset sim_1
+# launch_simulation
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Vivado 12-28535] Process started - Mon Dec 14 17:08:41 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'tb_lprnet_multi'
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/AMDDesignTools/2026.1/Vivado/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_lprnet_multi' in fileset 'sim_1'...
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_head_p.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_head_w.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_params.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_weights.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_expected.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_image.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_set_image.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_set_info.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_head_p.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_head_w.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_params.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/lprnet_weights.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_expected.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_image.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_set_image.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/test_set_info.mem'
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -prj tb_lprnet_multi_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_axi_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_axi_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_conv_engine.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_conv_engine
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_core.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_core
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_head.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_head
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_mem.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_fmap_ram
+INFO: [VRFC 10-311] analyzing module lprnet_rom
+INFO: [VRFC 10-311] analyzing module lprnet_sdp_ram
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_op_rom.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_op_rom
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/rtl/lprnet_pool_engine.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module lprnet_pool_engine
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/tb/tb_lprnet_multi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_lprnet_multi
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_lprnet_multi_behav xil_defaultlib.tb_lprnet_multi xil_defaultlib.glbl -log elaborate.log"
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_lprnet_multi_behav xil_defaultlib.tb_lprnet_multi xil_defaultlib.glbl -log elaborate.log 
+INFO: [XSIM 43-3493] Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.lprnet_op_rom
+Compiling module xil_defaultlib.lprnet_fmap_ram
+Compiling module xil_defaultlib.lprnet_rom(DEPTH=2692)
+Compiling module xil_defaultlib.lprnet_rom(AW=7,DEPTH=93,INIT_FI...
+Compiling module xil_defaultlib.lprnet_rom(AW=8,DEPTH=186,INIT_F...
+Compiling module xil_defaultlib.lprnet_sdp_ram
+Compiling module xil_defaultlib.lprnet_sdp_ram(AW=11,DW=32)
+Compiling module xil_defaultlib.lprnet_conv_engine
+Compiling module xil_defaultlib.lprnet_pool_engine
+Compiling module xil_defaultlib.lprnet_head
+Compiling module xil_defaultlib.lprnet_core
+Compiling module xil_defaultlib.lprnet_axi_top
+Compiling module xil_defaultlib.tb_lprnet_multi
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_lprnet_multi_behav
+INFO: [USF-XSim-69] 'elaborate' step finished in '5' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_lprnet_multi_behav -key {Behavioral:sim_1:Functional:tb_lprnet_multi} -tclbatch {tb_lprnet_multi.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_lprnet_multi.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+WARNING: [Wavedata 42-489] Can't add object "/tb_lprnet_multi/img" to the wave window because it has 72192 bits, which exceeds the display limit of 65536 bits.  To change the display limit, use the command "set_property display_limit <new limit> [current_wave_config]".
+## run all
+[MULTI] Bat dau mo phong 128 anh
+[MULTI] 0: RTL=1A00363  NHAN=11A00363  SAI   (khop Python)  | dung 0/1
+[MULTI] 1: RTL=12A4688  NHAN=12A4688  DUNG  (khop Python)  | dung 1/2
+[MULTI] 2: RTL=14363FP  NHAN=14363FP  DUNG  (khop Python)  | dung 2/3
+[MULTI] 3: RTL=14A00068  NHAN=14A00068  DUNG  (khop Python)  | dung 3/4
+[MULTI] 4: RTL=14A09290  NHAN=14A09290  DUNG  (khop Python)  | dung 4/5
+[MULTI] 5: RTL=14A09290  NHAN=14A09290  DUNG  (khop Python)  | dung 5/6
+[MULTI] 6: RTL=1A09290  NHAN=14A09290  SAI   (khop Python)  | dung 5/7
+[MULTI] 7: RTL=14A41556  NHAN=14A41556  DUNG  (khop Python)  | dung 6/8
+[MULTI] 8: RTL=14A45678  NHAN=14A45678  DUNG  (khop Python)  | dung 7/9
+[MULTI] 9: RTL=50A60610  NHAN=14HC00928  SAI   (khop Python)  | dung 7/10
+[MULTI] 10: RTL=14HC02407  NHAN=14HC02407  DUNG  (khop Python)  | dung 8/11
+[MULTI] 11: RTL=154HC00296  NHAN=14HC02886  SAI   (khop Python)  | dung 8/12
+[MULTI] 12: RTL=14HC02886  NHAN=14HC02886  DUNG  (khop Python)  | dung 9/13
+[MULTI] 13: RTL=141LA1752  NHAN=14LA1752  SAI   (khop Python)  | dung 9/14
+[MULTI] 14: RTL=15A00986  NHAN=15A00986  DUNG  (khop Python)  | dung 10/15
+[MULTI] 15: RTL=15AA16807  NHAN=15AA16807  DUNG  (khop Python)  | dung 11/16
+[MULTI] 16: RTL=150A20795  NHAN=15C06795  SAI   (khop Python)  | dung 11/17
+[MULTI] 17: RTL=15HC00193  NHAN=15HC00193  DUNG  (khop Python)  | dung 12/18
+[MULTI] 18: RTL=15HC00193  NHAN=15HC00193  DUNG  (khop Python)  | dung 13/19
+[MULTI] 19: RTL=15HC00271  NHAN=15HC00271  DUNG  (khop Python)  | dung 14/20
+[MULTI] 20: RTL=500K005  NHAN=15HC00371  SAI   (khop Python)  | dung 14/21
+[MULTI] 21: RTL=15HC00371  NHAN=15HC00371  DUNG  (khop Python)  | dung 15/22
+[MULTI] 22: RTL=15HC00376  NHAN=15HC00376  DUNG  (khop Python)  | dung 16/23
+[MULTI] 23: RTL=15HC00405  NHAN=15HC00405  DUNG  (khop Python)  | dung 17/24
+[MULTI] 24: RTL=503206F5  NHAN=15HC00408  SAI   (khop Python)  | dung 17/25
+[MULTI] 25: RTL=15HC00418  NHAN=15HC00418  DUNG  (khop Python)  | dung 18/26
+[MULTI] 26: RTL=15K32266  NHAN=15K32266  DUNG  (khop Python)  | dung 19/27
+[MULTI] 27: RTL=15LD01222  NHAN=15LD01222  DUNG  (khop Python)  | dung 20/28
+[MULTI] 28: RTL=15LD01638  NHAN=15LD01638  DUNG  (khop Python)  | dung 21/29
+[MULTI] 29: RTL=15LD01638  NHAN=15LD01638  DUNG  (khop Python)  | dung 22/30
+[MULTI] 30: RTL=39H01453  NHAN=15MDD401453  SAI   (khop Python)  | dung 22/31
+[MULTI] 31: RTL=15MDD401453  NHAN=15MDD401453  DUNG  (khop Python)  | dung 23/32
+[MULTI] 32: RTL=29MDD62105  NHAN=15MDD671059  SAI   (khop Python)  | dung 23/33
+[MULTI] 33: RTL=15MDD675021  NHAN=15MDD675021  DUNG  (khop Python)  | dung 24/34
+[MULTI] 34: RTL=15MDD675021  NHAN=15MDD675021  DUNG  (khop Python)  | dung 25/35
+[MULTI] 35: RTL=16F26303  NHAN=16F26303  DUNG  (khop Python)  | dung 26/36
+[MULTI] 36: RTL=16L62948  NHAN=16L62948  DUNG  (khop Python)  | dung 27/37
+[MULTI] 37: RTL=16LD0909  NHAN=16LD0909  DUNG  (khop Python)  | dung 28/38
+[MULTI] 38: RTL=16LD0909  NHAN=16LD0909  DUNG  (khop Python)  | dung 29/39
+[MULTI] 39: RTL=16M26315  NHAN=16M26315  DUNG  (khop Python)  | dung 30/40
+[MULTI] 40: RTL=1X361S  NHAN=17361S  SAI   (khop Python)  | dung 30/41
+[MULTI] 41: RTL=17A34642  NHAN=17A34642  DUNG  (khop Python)  | dung 31/42
+[MULTI] 42: RTL=1B377AN  NHAN=18377AV  SAI   (khop Python)  | dung 31/43
+[MULTI] 43: RTL=18KA2776  NHAN=18KA2776  DUNG  (khop Python)  | dung 32/44
+[MULTI] 44: RTL=18LD00130  NHAN=18LD00130  DUNG  (khop Python)  | dung 33/45
+[MULTI] 45: RTL=19A59745  NHAN=19A59745  DUNG  (khop Python)  | dung 34/46
+[MULTI] 46: RTL=19A60991  NHAN=19A60991  DUNG  (khop Python)  | dung 35/47
+[MULTI] 47: RTL=19G100009  NHAN=19G100009  DUNG  (khop Python)  | dung 36/48
+[MULTI] 48: RTL=19LD00326  NHAN=19LD00326  DUNG  (khop Python)  | dung 37/49
+[MULTI] 49: RTL=10A05  NHAN=20B1078  SAI   (khop Python)  | dung 37/50
+[MULTI] 50: RTL=20MDD113827  NHAN=20MDD113827  DUNG  (khop Python)  | dung 38/51
+[MULTI] 51: RTL=21822HC  NHAN=21822HC  DUNG  (khop Python)  | dung 39/52
+[MULTI] 52: RTL=21B00683  NHAN=21B00683  DUNG  (khop Python)  | dung 40/53
+[MULTI] 53: RTL=23A00886  NHAN=23A00886  DUNG  (khop Python)  | dung 41/54
+[MULTI] 54: RTL=89A00779  NHAN=24A00779  SAI   (khop Python)  | dung 41/55
+[MULTI] 55: RTL=24A03349  NHAN=24A03349  DUNG  (khop Python)  | dung 42/56
+[MULTI] 56: RTL=24A03349  NHAN=24A03349  DUNG  (khop Python)  | dung 43/57
+[MULTI] 57: RTL=24B186348  NHAN=24B186348  DUNG  (khop Python)  | dung 44/58
+[MULTI] 58: RTL=24B186348  NHAN=24B186348  DUNG  (khop Python)  | dung 45/59
+[MULTI] 59: RTL=24D00082  NHAN=24D00082  DUNG  (khop Python)  | dung 46/60
+[MULTI] 60: RTL=31A03163  NHAN=26A00164  SAI   (khop Python)  | dung 46/61
+[MULTI] 61: RTL=50B3604291  NHAN=26B00487  SAI   (khop Python)  | dung 46/62
+[MULTI] 62: RTL=73AC0917  NHAN=26C08983  SAI   (khop Python)  | dung 46/63
+[MULTI] 63: RTL=26F00101  NHAN=26F00101  DUNG  (khop Python)  | dung 47/64
+[MULTI] 64: RTL=26FC00784  NHAN=26F00784  SAI   (khop Python)  | dung 47/65
+[MULTI] 65: RTL=28H6758  NHAN=28H6758  DUNG  (khop Python)  | dung 48/66
+[MULTI] 66: RTL=29782HL  NHAN=29782RL  SAI   (khop Python)  | dung 48/67
+[MULTI] 67: RTL=29K00061  NHAN=29A00060  SAI   (khop Python)  | dung 48/68
+[MULTI] 68: RTL=29A00110  NHAN=29A00110  DUNG  (khop Python)  | dung 49/69
+[MULTI] 69: RTL=29A00135  NHAN=29A00135  DUNG  (khop Python)  | dung 50/70
+[MULTI] 70: RTL=29A00176  NHAN=29A00176  DUNG  (khop Python)  | dung 51/71
+[MULTI] 71: RTL=29A00291  NHAN=29A00291  DUNG  (khop Python)  | dung 52/72
+[MULTI] 72: RTL=29A07821  NHAN=29A00821  SAI   (khop Python)  | dung 52/73
+[MULTI] 73: RTL=29A00887  NHAN=29A00887  DUNG  (khop Python)  | dung 53/74
+[MULTI] 74: RTL=29A00919  NHAN=29A00919  DUNG  (khop Python)  | dung 54/75
+[MULTI] 75: RTL=29A00995  NHAN=29A00995  DUNG  (khop Python)  | dung 55/76
+[MULTI] 76: RTL=29A01168  NHAN=29A01168  DUNG  (khop Python)  | dung 56/77
+[MULTI] 77: RTL=29A01433  NHAN=29A01433  DUNG  (khop Python)  | dung 57/78
+[MULTI] 78: RTL=29A01433  NHAN=29A01433  DUNG  (khop Python)  | dung 58/79
+[MULTI] 79: RTL=29A01529  NHAN=29A01529  DUNG  (khop Python)  | dung 59/80
+[MULTI] 80: RTL=29A015668  NHAN=29A01668  SAI   (khop Python)  | dung 59/81
+[MULTI] 81: RTL=29A01714  NHAN=29A01714  DUNG  (khop Python)  | dung 60/82
+[MULTI] 82: RTL=29A01731  NHAN=29A01731  DUNG  (khop Python)  | dung 61/83
+[MULTI] 83: RTL=29A01738  NHAN=29A01738  DUNG  (khop Python)  | dung 62/84
+[MULTI] 84: RTL=29011774  NHAN=29A01774  SAI   (khop Python)  | dung 62/85
+[MULTI] 85: RTL=29A02044  NHAN=29A02044  DUNG  (khop Python)  | dung 63/86
+[MULTI] 86: RTL=29A02230  NHAN=29A02230  DUNG  (khop Python)  | dung 64/87
+[MULTI] 87: RTL=29A02247  NHAN=29A02247  DUNG  (khop Python)  | dung 65/88
+[MULTI] 88: RTL=289A02033  NHAN=29A02333  SAI   (khop Python)  | dung 65/89
+[MULTI] 89: RTL=29A0335  NHAN=29A02335  SAI   (khop Python)  | dung 65/90
+[MULTI] 90: RTL=29A02361  NHAN=29A02361  DUNG  (khop Python)  | dung 66/91
+[MULTI] 91: RTL=29A02361  NHAN=29A02361  DUNG  (khop Python)  | dung 67/92
+[MULTI] 92: RTL=29A02595  NHAN=29A02595  DUNG  (khop Python)  | dung 68/93
+[MULTI] 93: RTL=29A02037  NHAN=29A02637  SAI   (khop Python)  | dung 68/94
+[MULTI] 94: RTL=29A02684  NHAN=29A02684  DUNG  (khop Python)  | dung 69/95
+[MULTI] 95: RTL=29A02792  NHAN=29A02792  DUNG  (khop Python)  | dung 70/96
+[MULTI] 96: RTL=29A02794  NHAN=29A02794  DUNG  (khop Python)  | dung 71/97
+[MULTI] 97: RTL=29A02800  NHAN=29A02800  DUNG  (khop Python)  | dung 72/98
+[MULTI] 98: RTL=29A02805  NHAN=29A02805  DUNG  (khop Python)  | dung 73/99
+[MULTI] 99: RTL=29A02805  NHAN=29A02805  DUNG  (khop Python)  | dung 74/100
+[MULTI] 100: RTL=29A02807  NHAN=29A02807  DUNG  (khop Python)  | dung 75/101
+[MULTI] 101: RTL=29A02832  NHAN=29A02832  DUNG  (khop Python)  | dung 76/102
+[MULTI] 102: RTL=29A02888  NHAN=29A02888  DUNG  (khop Python)  | dung 77/103
+[MULTI] 103: RTL=29A02990  NHAN=29A02990  DUNG  (khop Python)  | dung 78/104
+[MULTI] 104: RTL=29A03121  NHAN=29A03121  DUNG  (khop Python)  | dung 79/105
+[MULTI] 105: RTL=29A03125  NHAN=29A03125  DUNG  (khop Python)  | dung 80/106
+[MULTI] 106: RTL=29A03146  NHAN=29A03146  DUNG  (khop Python)  | dung 81/107
+[MULTI] 107: RTL=29A04227  NHAN=29A04227  DUNG  (khop Python)  | dung 82/108
+[MULTI] 108: RTL=29A04227  NHAN=29A04227  DUNG  (khop Python)  | dung 83/109
+[MULTI] 109: RTL=29A04327  NHAN=29A04327  DUNG  (khop Python)  | dung 84/110
+[MULTI] 110: RTL=29A04337  NHAN=29A04337  DUNG  (khop Python)  | dung 85/111
+[MULTI] 111: RTL=29A04340  NHAN=29A04340  DUNG  (khop Python)  | dung 86/112
+[MULTI] 112: RTL=29A04374  NHAN=29A04374  DUNG  (khop Python)  | dung 87/113
+[MULTI] 113: RTL=29A04468  NHAN=29A04468  DUNG  (khop Python)  | dung 88/114
+[MULTI] 114: RTL=29A04512  NHAN=29A04512  DUNG  (khop Python)  | dung 89/115
+[MULTI] 115: RTL=29A06016  NHAN=29A06016  DUNG  (khop Python)  | dung 90/116
+[MULTI] 116: RTL=29A06057  NHAN=29A06057  DUNG  (khop Python)  | dung 91/117
+[MULTI] 117: RTL=29A100274  NHAN=29A100274  DUNG  (khop Python)  | dung 92/118
+[MULTI] 118: RTL=29A22360  NHAN=29A22360  DUNG  (khop Python)  | dung 93/119
+[MULTI] 119: RTL=29A22443  NHAN=29A22443  DUNG  (khop Python)  | dung 94/120
+[MULTI] 120: RTL=29A35322  NHAN=29A35322  DUNG  (khop Python)  | dung 95/121
+[MULTI] 121: RTL=29A46294  NHAN=29A46294  DUNG  (khop Python)  | dung 96/122
+[MULTI] 122: RTL=29A46294  NHAN=29A46294  DUNG  (khop Python)  | dung 97/123
+[MULTI] 123: RTL=29A46791  NHAN=29A46791  DUNG  (khop Python)  | dung 98/124
+[MULTI] 124: RTL=29A5521  NHAN=29A55221  SAI   (khop Python)  | dung 98/125
+[MULTI] 125: RTL=29A60432  NHAN=29A60432  DUNG  (khop Python)  | dung 99/126
+[MULTI] 126: RTL=29A60432  NHAN=29A60432  DUNG  (khop Python)  | dung 100/127
+[MULTI] 127: RTL=29A65169  NHAN=29A65169  DUNG  (khop Python)  | dung 101/128
+[MULTI] ===============================================
+[MULTI] So anh             : 128 (co nhan: 128)
+[MULTI] Do chinh xac       : 101/128 = 78.91 %
+[MULTI] RTL khop mo hinh Python: 128/128
+[MULTI] Trung binh 1620153 chu ky/anh = 16.20 ms @100 MHz
+[MULTI] ===============================================
+$finish called at time : 2087366735 ns : File "C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/tb/tb_lprnet_multi.v" Line 181
+run: Time (s): cpu = 00:01:17 ; elapsed = 00:39:31 . Memory (MB): peak = 613.871 ; gain = 0.000
+xsim: Time (s): cpu = 00:01:17 ; elapsed = 00:39:32 . Memory (MB): peak = 613.871 ; gain = 15.043
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_lprnet_multi_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for all
+launch_simulation: Time (s): cpu = 00:01:18 ; elapsed = 00:39:41 . Memory (MB): peak = 613.871 ; gain = 24.309
+# puts "INFO: Xem dong \[TB\] / \[MULTI\] ...  o tren (hoac trong $proj_dir/lprnet_sim.sim/sim_1/behav/xsim/simulate.log)"
+INFO: Xem dong [TB] / [MULTI] ...  o tren (hoac trong C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/fpga/vivado/lprnet_sim/lprnet_sim.sim/sim_1/behav/xsim/simulate.log)
+INFO: xsimkernel Simulation Memory Usage: 29140 KB (Peak: 29140 KB), Simulation CPU Usage: 2359749 ms
+INFO: [Common 17-206] Exiting Vivado at Mon Dec 14 17:48:22 2026...

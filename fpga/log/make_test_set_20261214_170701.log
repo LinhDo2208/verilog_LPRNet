@@ -1,0 +1,79 @@
+==============================================================================
+Script     : make_test_set
+Bat dau    : 2026-12-14 17:07:01
+Lenh       : python.exe make_test_set.py --image_dir C:/Users/Admin/Desktop/VHDL_LPRNet/pytorch/data/vietnamese_lpr_dataset/val --num 64
+Thu muc    : C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\fpga\python
+Python     : 3.12.9 (Windows-11-10.0.26300-SP0)
+==============================================================================
+[run_logger] Ghi log vao: C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\logs\make_test_set_20261214_170701.log
+[ 0] 11A00363_0001.jpg              nhan=11A00363     int8(FPGA)=1A00363      SAI
+[ 1] 12A4688_0001.jpg               nhan=12A4688      int8(FPGA)=12A4688      DUNG
+[ 2] 14363FP_0001.jpg               nhan=14363FP      int8(FPGA)=14363FP      DUNG
+[ 3] 14A00068_0001.jpg              nhan=14A00068     int8(FPGA)=14A00068     DUNG
+[ 4] 14A09290_0001.jpg              nhan=14A09290     int8(FPGA)=14A09290     DUNG
+[ 5] 14A09290_0002.jpg              nhan=14A09290     int8(FPGA)=14A09290     DUNG
+[ 6] 14A09290_0003.jpg              nhan=14A09290     int8(FPGA)=1A09290      SAI
+[ 7] 14A41556_0001.jpg              nhan=14A41556     int8(FPGA)=14A41556     DUNG
+[ 8] 14A45678_0001.jpg              nhan=14A45678     int8(FPGA)=14A45678     DUNG
+[ 9] 14HC00928_0001.jpg             nhan=14HC00928    int8(FPGA)=50A60610     SAI
+[10] 14HC02407_0001.jpg             nhan=14HC02407    int8(FPGA)=14HC02407    DUNG
+[11] 14HC02886_0001.jpg             nhan=14HC02886    int8(FPGA)=154HC00296   SAI
+[12] 14HC02886_A.jpg                nhan=14HC02886    int8(FPGA)=14HC02886    DUNG
+[13] 14LA1752_0001.jpg              nhan=14LA1752     int8(FPGA)=141LA1752    SAI
+[14] 15A00986_0001.jpg              nhan=15A00986     int8(FPGA)=15A00986     DUNG
+[15] 15AA16807_0001.jpg             nhan=15AA16807    int8(FPGA)=15AA16807    DUNG
+[16] 15C06795_0001.jpg              nhan=15C06795     int8(FPGA)=150A20795    SAI
+[17] 15HC00193_0001.jpg             nhan=15HC00193    int8(FPGA)=15HC00193    DUNG
+[18] 15HC00193_A.jpg                nhan=15HC00193    int8(FPGA)=15HC00193    DUNG
+[19] 15HC00271_0001.jpg             nhan=15HC00271    int8(FPGA)=15HC00271    DUNG
+[20] 15HC00371_0001.jpg             nhan=15HC00371    int8(FPGA)=500K005      SAI
+[21] 15HC00371_A.jpg                nhan=15HC00371    int8(FPGA)=15HC00371    DUNG
+[22] 15HC00376_0001.jpg             nhan=15HC00376    int8(FPGA)=15HC00376    DUNG
+[23] 15HC00405_0001.jpg             nhan=15HC00405    int8(FPGA)=15HC00405    DUNG
+[24] 15HC00408_0001.jpg             nhan=15HC00408    int8(FPGA)=503206F5     SAI
+[25] 15HC00418_0001.jpg             nhan=15HC00418    int8(FPGA)=15HC00418    DUNG
+[26] 15K32266_0001.jpg              nhan=15K32266     int8(FPGA)=15K32266     DUNG
+[27] 15LD01222_0001.jpg             nhan=15LD01222    int8(FPGA)=15LD01222    DUNG
+[28] 15LD01638_0001.jpg             nhan=15LD01638    int8(FPGA)=15LD01638    DUNG
+[29] 15LD01638_A.jpg                nhan=15LD01638    int8(FPGA)=15LD01638    DUNG
+[30] 15MĐ401453_0001.jpg            nhan=15MĐ401453   int8(FPGA)=39H01453     SAI
+[31] 15MĐ401453_A.jpg               nhan=15MĐ401453   int8(FPGA)=15MĐ401453   DUNG
+[32] 15MĐ671059_0001.jpg            nhan=15MĐ671059   int8(FPGA)=29MĐ62105    SAI
+[33] 15MĐ675021_0001.jpg            nhan=15MĐ675021   int8(FPGA)=15MĐ675021   DUNG
+[34] 15MĐ675021_0002.jpg            nhan=15MĐ675021   int8(FPGA)=15MĐ675021   DUNG
+[35] 16F26303_0001.jpg              nhan=16F26303     int8(FPGA)=16F26303     DUNG
+[36] 16L62948_0001.jpg              nhan=16L62948     int8(FPGA)=16L62948     DUNG
+[37] 16LD0909_0001.jpg              nhan=16LD0909     int8(FPGA)=16LD0909     DUNG
+[38] 16LD0909_0002.jpg              nhan=16LD0909     int8(FPGA)=16LD0909     DUNG
+[39] 16M26315_0001.jpg              nhan=16M26315     int8(FPGA)=16M26315     DUNG
+[40] 17361S_0001.jpg                nhan=17361S       int8(FPGA)=1X361S       SAI
+[41] 17A34642_0001.jpg              nhan=17A34642     int8(FPGA)=17A34642     DUNG
+[42] 18377AV_0001.jpg               nhan=18377AV      int8(FPGA)=1B377AN      SAI
+[43] 18KA2776_0001.jpg              nhan=18KA2776     int8(FPGA)=18KA2776     DUNG
+[44] 18LD00130_0001.jpg             nhan=18LD00130    int8(FPGA)=18LD00130    DUNG
+[45] 19A59745_0001.jpg              nhan=19A59745     int8(FPGA)=19A59745     DUNG
+[46] 19A60991_0001.jpg              nhan=19A60991     int8(FPGA)=19A60991     DUNG
+[47] 19G100009_0001.jpg             nhan=19G100009    int8(FPGA)=19G100009    DUNG
+[48] 19LD00326_0001.jpg             nhan=19LD00326    int8(FPGA)=19LD00326    DUNG
+[49] 20B1078_0001.jpg               nhan=20B1078      int8(FPGA)=10A05        SAI
+[50] 20MĐ113827_0001.jpg            nhan=20MĐ113827   int8(FPGA)=20MĐ113827   DUNG
+[51] 21822HC_0001.jpg               nhan=21822HC      int8(FPGA)=21822HC      DUNG
+[52] 21B00683_0001.jpg              nhan=21B00683     int8(FPGA)=21B00683     DUNG
+[53] 23A00886_0001.jpg              nhan=23A00886     int8(FPGA)=23A00886     DUNG
+[54] 24A00779_0001.jpg              nhan=24A00779     int8(FPGA)=89A00779     SAI
+[55] 24A03349_0001.jpg              nhan=24A03349     int8(FPGA)=24A03349     DUNG
+[56] 24A03349_A.jpg                 nhan=24A03349     int8(FPGA)=24A03349     DUNG
+[57] 24B186348_0001.jpg             nhan=24B186348    int8(FPGA)=24B186348    DUNG
+[58] 24B186348_A.jpg                nhan=24B186348    int8(FPGA)=24B186348    DUNG
+[59] 24D00082_0001.jpg              nhan=24D00082     int8(FPGA)=24D00082     DUNG
+[60] 26A00164_0001.jpg              nhan=26A00164     int8(FPGA)=31A03163     SAI
+[61] 26B00487_0001.jpg              nhan=26B00487     int8(FPGA)=50B3604291   SAI
+[62] 26C08983_0001.jpg              nhan=26C08983     int8(FPGA)=73AC0917     SAI
+[63] 26F00101_0001.jpg              nhan=26F00101     int8(FPGA)=26F00101     DUNG
+Do chinh xac mong doi (mo hinh so nguyen = RTL): 47/64 = 73.44%
+Da ghi test_set_image.mem, test_set_info.mem, test_set_names.txt vao C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\fpga\mem
+
+==============================================================================
+Ket thuc   : 2026-12-14 17:07:07  (chay 6.2 s)
+Ket qua    : OK
+==============================================================================

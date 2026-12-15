@@ -1,0 +1,24 @@
+==============================================================================
+Script     : export_fpga
+Bat dau    : 2026-12-08 01:29:19
+Lenh       : python.exe export_fpga.py --weights ../../weights_vn_100epochs_1batch/Best_LPRNet_model.pth --calib_dir C:/Users/Admin/Desktop/VHDL_LPRNet/pytorch/data/vietnamese_lpr_dataset/train --num_calib 300 --eval_dir C:/Users/Admin/Desktop/VHDL_LPRNet/pytorch/data/vietnamese_lpr_dataset/test --out_dir ../mem
+Thu muc    : C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\fpga\python
+Python     : 3.12.9 (Windows-11-10.0.26200-SP0)
+==============================================================================
+[run_logger] Ghi log vao: C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\logs\export_fpga_20261208_012919.log
+[1] Nap trong so float: ../../weights_vn_100epochs_1batch/Best_LPRNet_model.pth
+C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[2] Calibration voi 300 anh tu C:/Users/Admin/Desktop/VHDL_LPRNet/pytorch/data/vietnamese_lpr_dataset/train
+  activation max theo lop: 15.39, 85.77, 400.68, 2252.76, 20.21, 34.46, 284.33, 1595.34, 5.66, 39.85, 173.02, 622.59, 25.44, 4.38, 5.47
+  head: L=20, F=[43, 41, 42, 36], SH=[23, 21, 22, 16]
+[3] Xuat file .mem -> ../mem
+    weights: 2692 tu x 1024 bit, params: 93 tu, head: 186 tu
+[4] So sanh float vs so nguyen (FPGA) tren 1779 anh
+    float == int8 (FPGA): 93.20% (1658/1779)
+    do chinh xac float: 86.90%  | int8 (FPGA): 86.40%  (1779 anh co nhan)
+[0m
+==============================================================================
+Ket thuc   : 2026-12-08 01:35:49  (chay 389.8 s)
+Ket qua    : Ket thuc, CO thong bao tren stderr (canh bao hoac loi/SystemExit) - xem noi dung log o tren
+==============================================================================

@@ -1,0 +1,35 @@
+==============================================================================
+Script     : make_test_set
+Bat dau    : 2026-12-08 01:38:02
+Lenh       : python.exe make_test_set.py --image_dir C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\fpga\test_images\test --num 20
+Thu muc    : C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\fpga\python
+Python     : 3.12.9 (Windows-11-10.0.26200-SP0)
+==============================================================================
+[run_logger] Ghi log vao: C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\logs\make_test_set_20261208_013802.log
+[ 0] 36A34676_0001.jpg              nhan=36A34676     int8(FPGA)=36A34676     DUNG
+[ 1] 36A34826_0001.jpg              nhan=36A34826     int8(FPGA)=36A34826     DUNG
+[ 2] 36A40196_0001.jpg              nhan=36A40196     int8(FPGA)=36A40196     DUNG
+[ 3] 36A41286_0001.jpg              nhan=36A41286     int8(FPGA)=36A41286     DUNG
+[ 4] 36A43395_0001.jpg              nhan=36A43395     int8(FPGA)=36A43395     DUNG
+[ 5] 36A53805_0001.jpg              nhan=36A53805     int8(FPGA)=36A53805     DUNG
+[ 6] 36A61218_0001.jpg              nhan=36A61218     int8(FPGA)=36A61218     DUNG
+[ 7] 36A62025_0001.jpg              nhan=36A62025     int8(FPGA)=36A62025     DUNG
+[ 8] 36A66736_0001.jpg              nhan=36A66736     int8(FPGA)=36A66736     DUNG
+[ 9] 36A73603_0001.jpg              nhan=36A73603     int8(FPGA)=36A73603     DUNG
+[10] 36A76530_0001.jpg              nhan=36A76530     int8(FPGA)=36A76530     DUNG
+[11] 36A83018_0001.jpg              nhan=36A83018     int8(FPGA)=36A83018     DUNG
+[12] 36A86132_0001.jpg              nhan=36A86132     int8(FPGA)=36A86132     DUNG
+[13] 36A98581_A.jpg                 nhan=36A98581     int8(FPGA)=36A98581     DUNG
+[14] 36AA23088_0001.jpg             nhan=36AA23088    int8(FPGA)=36AA23088    DUNG
+[15] 43A00184_0001.jpg              nhan=43A00184     int8(FPGA)=43A00184     DUNG
+[16] 43A00184_0002.jpg              nhan=43A00184     int8(FPGA)=43A00184     DUNG
+[17] 43A00515_0001.jpg              nhan=43A00515     int8(FPGA)=43A00515     DUNG
+[18] 43A21031_0001.jpg              nhan=43A21031     int8(FPGA)=43A21031     DUNG
+[19] 43B04169_0001.jpg              nhan=43B04169     int8(FPGA)=43B04169     DUNG
+Do chinh xac mong doi (mo hinh so nguyen = RTL): 20/20 = 100.00%
+Da ghi test_set_image.mem, test_set_info.mem, test_set_names.txt vao C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\fpga\mem
+
+==============================================================================
+Ket thuc   : 2026-12-08 01:38:05  (chay 2.0 s)
+Ket qua    : OK
+==============================================================================
