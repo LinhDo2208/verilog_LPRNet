@@ -631,7 +631,7 @@ Chỉ thêm việc ghi log (mục 5.6), **không đổi logic**:
 * Lint bằng Verilator: chỉ còn cảnh báo độ rộng bit có chủ đích và tín hiệu không dùng.
 * **Chưa** chạy trên Vivado thật / board thật (môi trường tạo code không có Vivado).
 
-**Muốn thay đổi:**
+**Muốn thay đổi:** (bản đầy đủ 27 trường hợp, có số dòng và code mẫu: [`HUONG_DAN_SUA_CODE.md`](HUONG_DAN_SUA_CODE.md))
 
 | Muốn | Sửa ở đâu |
 |---|---|

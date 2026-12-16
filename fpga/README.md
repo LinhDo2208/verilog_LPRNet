@@ -13,6 +13,8 @@ ARM (PS) chỉ ghi ảnh biển số **đã cắt** vào PL qua AXI4-Lite và đ
 ```
 
 > Giải thích chi tiết từng file Verilog/Python: xem [`GIAI_THICH_CODE.md`](GIAI_THICH_CODE.md).
+>
+> Muốn sửa code (đổi kiến trúc, số học, giao tiếp…) thì sửa ở đâu: xem [`HUONG_DAN_SUA_CODE.md`](HUONG_DAN_SUA_CODE.md) (27 trường hợp, kèm số dòng).
 
 ## 1. Cấu trúc thư mục
 
