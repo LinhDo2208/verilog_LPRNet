@@ -7,3 +7,5 @@ vivado/*.log
 sim/build/
 python/__pycache__/
 sw/pynq/logs/
+# ket qua chay testbench bang Icarus (tb/run_iverilog.sh)
+sim_out/

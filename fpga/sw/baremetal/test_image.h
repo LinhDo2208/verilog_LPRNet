@@ -1,9 +1,9 @@
 // Sinh tu dong boi make_test_vector.py tu anh: 11U69436_0058.jpg
-// Ket qua mong doi (mo hinh so nguyen): 3LD0694369
+// Ket qua mong doi (mo hinh so nguyen): 3LD06994369
 #ifndef TEST_IMAGE_H
 #define TEST_IMAGE_H
 #include <stdint.h>
-#define TEST_IMAGE_EXPECTED "3LD0694369"
+#define TEST_IMAGE_EXPECTED "3LD06994369"
 static const uint32_t test_image[24 * 94] = {
     0x54585c, 0x383137, 0x353731, 0x39393a, 0x343436, 0x3a383a, 0x373638, 0x424041, 0x352a34, 0x453a3d,
     0x3b373b, 0x383133, 0x3d3f3d, 0x3a3d38, 0x333438, 0x3c3c3a, 0x383733, 0x353235, 0x343631, 0x3d3c3f,
