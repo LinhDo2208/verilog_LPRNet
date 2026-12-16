@@ -1,0 +1,143 @@
+==============================================================================
+Script     : make_test_set
+Bat dau    : 2026-12-16 09:52:15
+Lenh       : python.exe make_test_set.py --image_dir C:/Users/Admin/Desktop/VHDL_LPRNet/verilog_LPRNet/data/test_128
+Thu muc    : C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\fpga\python
+Python     : 3.12.9 (Windows-11-10.0.26300-SP0)
+==============================================================================
+[run_logger] Ghi log vao: C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\logs\make_test_set_20261216_095215.log
+[ 0] 11A00363_0001.jpg              nhan=11A00363     int8(FPGA)=11A003       SAI
+[ 1] 11A00610_0001.jpg              nhan=11A00610     int8(FPGA)=11A00610     DUNG
+[ 2] 11F00078_0001.jpg              nhan=11F00078     int8(FPGA)=10A0079      SAI
+[ 3] 12A00859_0001.jpg              nhan=12A00859     int8(FPGA)=12A00859     DUNG
+[ 4] 14A00068_0001.jpg              nhan=14A00068     int8(FPGA)=14A00068     DUNG
+[ 5] 14A41556_0001.jpg              nhan=14A41556     int8(FPGA)=14A41556     DUNG
+[ 6] 14A41556_A.jpg                 nhan=14A41556     int8(FPGA)=14A41556     DUNG
+[ 7] 14A45678_0001.jpg              nhan=14A45678     int8(FPGA)=14A45678     DUNG
+[ 8] 14A86333_0001.jpg              nhan=14A86333     int8(FPGA)=14A86333     DUNG
+[ 9] 14HC01900_0001.jpg             nhan=14HC01900    int8(FPGA)=80HC9096     SAI
+[10] 14LD00037_0001.jpg             nhan=14LD00037    int8(FPGA)=14LD00037    DUNG
+[11] 15A00726_0001.jpg              nhan=15A00726     int8(FPGA)=15A00726     DUNG
+[12] 15A01268_0001.jpg              nhan=15A01268     int8(FPGA)=550M024      SAI
+[13] 15B100528_0001.jpg             nhan=15B100528    int8(FPGA)=15B100528    DUNG
+[14] 15D01122_0001.jpg              nhan=15D01122     int8(FPGA)=15D0122      SAI
+[15] 15D01122_A.jpg                 nhan=15D01122     int8(FPGA)=15D01122     DUNG
+[16] 15HC00188_0001.jpg             nhan=15HC00188    int8(FPGA)=15HC00188    DUNG
+[17] 15HC00320_0001.jpg             nhan=15HC00320    int8(FPGA)=15HC00320    DUNG
+[18] 15HC00376_0001.jpg             nhan=15HC00376    int8(FPGA)=15HC00376    DUNG
+[19] 15HC00376_A.jpg                nhan=15HC00376    int8(FPGA)=15HC00376    DUNG
+[20] 15HC00405_0001.jpg             nhan=15HC00405    int8(FPGA)=15HC00405    DUNG
+[21] 15HC00407_0001.jpg             nhan=15HC00407    int8(FPGA)=15HC00407    DUNG
+[22] 15HC00408_0001.jpg             nhan=15HC00408    int8(FPGA)=503206F5     SAI
+[23] 15K11214_0001.jpg              nhan=15K11214     int8(FPGA)=75A11214     SAI
+[24] 15MĐ555330_0001.jpg            nhan=15MĐ555330   int8(FPGA)=80AH1861814  SAI
+[25] 15MĐ675021_0001.jpg            nhan=15MĐ675021   int8(FPGA)=15M0Đ675021  SAI
+[26] 15MĐ675021_0002.jpg            nhan=15MĐ675021   int8(FPGA)=15M0Đ675021  SAI
+[27] 16L62948_0001.jpg              nhan=16L62948     int8(FPGA)=16L62948     DUNG
+[28] 17A13937_0001.jpg              nhan=17A13937     int8(FPGA)=17A13937     DUNG
+[29] 17A16717_0001.jpg              nhan=17A16717     int8(FPGA)=17A16717     DUNG
+[30] 17H02926_0001.jpg              nhan=17H02926     int8(FPGA)=17H02926     DUNG
+[31] 18A00325_0001.jpg              nhan=18A00325     int8(FPGA)=18A00325     DUNG
+[32] 18A00325_0002.jpg              nhan=18A00325     int8(FPGA)=18A00325     DUNG
+[33] 18A00325_A.jpg                 nhan=18A00325     int8(FPGA)=18A00325     DUNG
+[34] 18A00325_B.jpg                 nhan=18A00325     int8(FPGA)=18A00325     DUNG
+[35] 18A00446_0001.jpg              nhan=18A00446     int8(FPGA)=18A00446     DUNG
+[36] 18A07826_0001.jpg              nhan=18A07826     int8(FPGA)=18A07826     DUNG
+[37] 18F76666_0001.jpg              nhan=18F76666     int8(FPGA)=18F76666     DUNG
+[38] 18G00182_0001.jpg              nhan=18G00182     int8(FPGA)=18G00182     DUNG
+[39] 18KA2776_0001.jpg              nhan=18KA2776     int8(FPGA)=18KA2776     DUNG
+[40] 18L100715_0001.jpg             nhan=18L100715    int8(FPGA)=18L100710    SAI
+[41] 18MĐ709276_0001.jpg            nhan=18MĐ709276   int8(FPGA)=18MĐ709276   DUNG
+[42] 19G100009_0001.jpg             nhan=19G100009    int8(FPGA)=19G100009    DUNG
+[43] 20B0704_0001.jpg               nhan=20B0704      int8(FPGA)=20B0704      DUNG
+[44] 20LD00091_0001.jpg             nhan=20LD00091    int8(FPGA)=20LD0091     SAI
+[45] 21A08531_0001.jpg              nhan=21A08531     int8(FPGA)=21A08531     DUNG
+[46] 22A13248_0001.jpg              nhan=22A13248     int8(FPGA)=22A13248     DUNG
+[47] 23A00886_0001.jpg              nhan=23A00886     int8(FPGA)=23A00886     DUNG
+[48] 24A03349_0001.jpg              nhan=24A03349     int8(FPGA)=24A03349     DUNG
+[49] 24A12667_0001.jpg              nhan=24A12667     int8(FPGA)=24A2667      SAI
+[50] 24A22252_0001.jpg              nhan=24A22252     int8(FPGA)=24A22252     DUNG
+[51] 24Z100558_0001.jpg             nhan=24Z100558    int8(FPGA)=24Z100558    DUNG
+[52] 26B00487_0001.jpg              nhan=26B00487     int8(FPGA)=50B3604291   SAI
+[53] 26C08983_0001.jpg              nhan=26C08983     int8(FPGA)=73AC0917     SAI
+[54] 26C08983_A.jpg                 nhan=26C08983     int8(FPGA)=26C08983     DUNG
+[55] 26F00126_0001.jpg              nhan=26F00126     int8(FPGA)=26F00126     DUNG
+[56] 26F00223_0001.jpg              nhan=26F00223     int8(FPGA)=26F00223     DUNG
+[57] 29A00002_0001.jpg              nhan=29A00002     int8(FPGA)=29A00002     DUNG
+[58] 29A00135_0001.jpg              nhan=29A00135     int8(FPGA)=29A00135     DUNG
+[59] 29A00730_0001.jpg              nhan=29A00730     int8(FPGA)=29A00730     DUNG
+[60] 29A00992_0001.jpg              nhan=29A00992     int8(FPGA)=29A00992     DUNG
+[61] 29A01047_0001.jpg              nhan=29A01047     int8(FPGA)=29AD1047     SAI
+[62] 29A01175_0001.jpg              nhan=29A01175     int8(FPGA)=29A01175     DUNG
+[63] 29A01514_0001.jpg              nhan=29A01514     int8(FPGA)=29A03624     SAI
+[64] 29A01668_0001.jpg              nhan=29A01668     int8(FPGA)=29A015668    SAI
+[65] 29A01703_0001.jpg              nhan=29A01703     int8(FPGA)=29A01703     DUNG
+[66] 29A01714_0001.jpg              nhan=29A01714     int8(FPGA)=29A01714     DUNG
+[67] 29A01893_0001.jpg              nhan=29A01893     int8(FPGA)=29A01893     DUNG
+[68] 29A01925_0001.jpg              nhan=29A01925     int8(FPGA)=29A01925     DUNG
+[69] 29A01939_0001.jpg              nhan=29A01939     int8(FPGA)=29A01939     DUNG
+[70] 29A02007_0001.jpg              nhan=29A02007     int8(FPGA)=290004       SAI
+[71] 29A02033_0001.jpg              nhan=29A02033     int8(FPGA)=29A02033     DUNG
+[72] 29A02044_0001.jpg              nhan=29A02044     int8(FPGA)=29A02044     DUNG
+[73] 29A02211_0001.jpg              nhan=29A02211     int8(FPGA)=29A02211     DUNG
+[74] 29A02577_0001.jpg              nhan=29A02577     int8(FPGA)=29A02577     DUNG
+[75] 29A02643_0001.jpg              nhan=29A02643     int8(FPGA)=29A02643     DUNG
+[76] 29A02684_0001.jpg              nhan=29A02684     int8(FPGA)=29A0264      SAI
+[77] 29A02786_0001.jpg              nhan=29A02786     int8(FPGA)=29A0276      SAI
+[78] 29A02798_0001.jpg              nhan=29A02798     int8(FPGA)=29A02798     DUNG
+[79] 29A02800_0001.jpg              nhan=29A02800     int8(FPGA)=29A02800     DUNG
+[80] 29A02803_0001.jpg              nhan=29A02803     int8(FPGA)=29A02803     DUNG
+[81] 29A02830_0001.jpg              nhan=29A02830     int8(FPGA)=29A02830     DUNG
+[82] 29A02867_0001.jpg              nhan=29A02867     int8(FPGA)=29A02867     DUNG
+[83] 29A03117_0001.jpg              nhan=29A03117     int8(FPGA)=29A03117     DUNG
+[84] 29A03120_0001.jpg              nhan=29A03120     int8(FPGA)=29A03120     DUNG
+[85] 29A03122_0001.jpg              nhan=29A03122     int8(FPGA)=29A03122     DUNG
+[86] 29A03124_0001.jpg              nhan=29A03124     int8(FPGA)=29A03124     DUNG
+[87] 29A03145_0001.jpg              nhan=29A03145     int8(FPGA)=29A03145     DUNG
+[88] 29A03146_0001.jpg              nhan=29A03146     int8(FPGA)=29A03146     DUNG
+[89] 29A04228_0001.jpg              nhan=29A04228     int8(FPGA)=29A04228     DUNG
+[90] 29A04275_0001.jpg              nhan=29A04275     int8(FPGA)=29A04275     DUNG
+[91] 29A04324_0001.jpg              nhan=29A04324     int8(FPGA)=29A04324     DUNG
+[92] 29A04335_0001.jpg              nhan=29A04335     int8(FPGA)=29A04335     DUNG
+[93] 29A04346_0001.jpg              nhan=29A04346     int8(FPGA)=29A04346     DUNG
+[94] 29A04511_0001.jpg              nhan=29A04511     int8(FPGA)=29A04511     DUNG
+[95] 29A05588_0001.jpg              nhan=29A05588     int8(FPGA)=29A05588     DUNG
+[96] 29A06035_0001.jpg              nhan=29A06035     int8(FPGA)=29A06035     DUNG
+[97] 29A06081_0001.jpg              nhan=29A06081     int8(FPGA)=29A06081     DUNG
+[98] 29A10062_0001.jpg              nhan=29A10062     int8(FPGA)=79A100627    SAI
+[99] 29A25525_0001.jpg              nhan=29A25525     int8(FPGA)=29A25525     DUNG
+[100] 29A44039_0001.jpg              nhan=29A44039     int8(FPGA)=29A46039     SAI
+[101] 29A46541_0001.jpg              nhan=29A46541     int8(FPGA)=29A46541     DUNG
+[102] 29A72024_0001.jpg              nhan=29A72024     int8(FPGA)=29A72024     DUNG
+[103] 29A83114_0001.jpg              nhan=29A83114     int8(FPGA)=29A83114     DUNG
+[104] 29A87268_0001.jpg              nhan=29A87268     int8(FPGA)=29A87268     DUNG
+[105] 29A95597_0001.jpg              nhan=29A95597     int8(FPGA)=29A95597     DUNG
+[106] 29A97435_0001.jpg              nhan=29A97435     int8(FPGA)=29A97435     DUNG
+[107] 29A97701_0001.jpg              nhan=29A97701     int8(FPGA)=25A67G1      SAI
+[108] 29AA05116_0001.jpg             nhan=29AA05116    int8(FPGA)=29AA05116    DUNG
+[109] 29AA63660_0001.jpg             nhan=29AA63660    int8(FPGA)=29AA63660    DUNG
+[110] 29AB25512_0001.jpg             nhan=29AB25512    int8(FPGA)=29AB25512    DUNG
+[111] 29B06457_0001.jpg              nhan=29B06457     int8(FPGA)=29B06457     DUNG
+[112] 29B100629_0001.jpg             nhan=29B100629    int8(FPGA)=29B100629    DUNG
+[113] 29B11647_0001.jpg              nhan=29B11647     int8(FPGA)=29B11647     DUNG
+[114] 29B12448_0001.jpg              nhan=29B12448     int8(FPGA)=29B12448     DUNG
+[115] 29B16125_0001.jpg              nhan=29B16125     int8(FPGA)=29B160H2     SAI
+[116] 29B17037_0001.jpg              nhan=29B17037     int8(FPGA)=29B17037     DUNG
+[117] 29B19526_0001.jpg              nhan=29B19526     int8(FPGA)=29B19526     DUNG
+[118] 29B19722_0001.jpg              nhan=29B19722     int8(FPGA)=297          SAI
+[119] 29B21223_0001.jpg              nhan=29B21223     int8(FPGA)=5A96422      SAI
+[120] 29B30977_0001.jpg              nhan=29B30977     int8(FPGA)=29B3977      SAI
+[121] 29B50080_0001.jpg              nhan=29B50080     int8(FPGA)=29B50080     DUNG
+[122] 29B50642_0001.jpg              nhan=29B50642     int8(FPGA)=29509        SAI
+[123] 29B50787_0001.jpg              nhan=29B50787     int8(FPGA)=29B50787     DUNG
+[124] 29B60155_0001.jpg              nhan=29B60155     int8(FPGA)=29B60155     DUNG
+[125] 29BD04447_0001.jpg             nhan=29BD04447    int8(FPGA)=29BD04447    DUNG
+[126] 29C00410_0001.jpg              nhan=29C00410     int8(FPGA)=29C040       SAI
+[127] 29C22776_0001.jpg              nhan=29C22776     int8(FPGA)=29C22776     DUNG
+Do chinh xac mong doi (mo hinh so nguyen = RTL): 98/128 = 76.56%
+Da ghi test_set_image.mem, test_set_info.mem, test_set_names.txt vao C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\fpga\mem
+
+==============================================================================
+Ket thuc   : 2026-12-16 09:52:26  (chay 10.8 s)
+Ket qua    : OK
+==============================================================================

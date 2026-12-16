@@ -1,0 +1,87 @@
+==============================================================================
+Script     : evaluate_LPRNet_elec
+Bat dau    : 2026-12-16 09:49:10
+Lenh       : python.exe evaluate_LPRNet_elec.py --img_dir data/test_128 --pretrained_model weights_vn_100epochs_1batch/Best_LPRNet_model.pth
+Thu muc    : C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet
+Python     : 3.12.9 (Windows-11-10.0.26300-SP0)
+==============================================================================
+[run_logger] Ghi log vao: C:\Users\Admin\Desktop\VHDL_LPRNet\verilog_LPRNet\logs\evaluate_LPRNet_elec_20261216_094910.log
+================================================================
+Thu muc anh      : data/test_128
+Trong so         : weights_vn_100epochs_1batch/Best_LPRNet_model.pth
+Thiet bi         : cuda:0 | batch size: 64 | ghep bien 2 dong: co
+Tong so anh tim thay        : 128
+Anh co nhan hop le          : 128
+================================================================
+KET QUA (danh gia ca bien so: dung het cac ky tu moi tinh la dung)
+  Tong so anh da kiem tra : 128
+  Dung                    : 99
+  Sai                     : 29
+  Do chinh xac            : 77.34%
+  Do chinh xac ky tu      : 90.95%  (tinh theo khoang cach chinh sua)
+  Trong cac anh sai:
+     sai do dai chuoi (thieu/thua ky tu)   : 20
+     dung do dai nhung sai ky tu            : 9
+  Toc do: 93.4 anh/giay (1.4s)
+----------------------------------------------------------------
+Theo do dai nhan:   do dai | so anh | dung | do chinh xac
+                         7 |      1 |    1 | 100.00%
+                         8 |    104 |   82 |  78.85%
+                         9 |     19 |   15 |  78.95%
+                        10 |      4 |    1 |  25.00%
+----------------------------------------------------------------
+Cac cap ky tu hay nham nhat (that -> doan), chi tinh anh dung do dai:
+   1 -> 0 : 3 lan
+   5 -> 0 : 3 lan
+   0 -> 2 : 2 lan
+   4 -> 6 : 2 lan
+   5 -> 1 : 2 lan
+   F -> A : 1 lan
+   8 -> 9 : 1 lan
+   D -> C : 1 lan
+   0 -> D : 1 lan
+   1 -> 5 : 1 lan
+----------------------------------------------------------------
+Cac anh sai (toi da 30):
+   that: 11A00363   doan: 11A003     data/test_128\11A00363_0001.jpg
+   that: 11F00078   doan: 10A00279   data/test_128\11F00078_0001.jpg
+   that: 14HC01900  doan: 80HC9096   data/test_128\14HC01900_0001.jpg
+   that: 15A01268   doan: 550M017    data/test_128\15A01268_0001.jpg
+   that: 15D01122   doan: 15CD0122   data/test_128\15D01122_0001.jpg
+   that: 15HC00408  doan: 5073206F5  data/test_128\15HC00408_0001.jpg
+   that: 15K11214   doan: 75A11214   data/test_128\15K11214_0001.jpg
+   that: 15MĐ555330 doan: 80AH161814 data/test_128\15MĐ555330_0001.jpg
+   that: 15MĐ675021 doan: 15M0Đ675021 data/test_128\15MĐ675021_0001.jpg
+   that: 15MĐ675021 doan: 15M0Đ675021 data/test_128\15MĐ675021_0002.jpg
+   that: 18A00446   doan: 808A00446  data/test_128\18A00446_0001.jpg
+   that: 18L100715  doan: 18L100710  data/test_128\18L100715_0001.jpg
+   that: 20LD00091  doan: 20LD0091   data/test_128\20LD00091_0001.jpg
+   that: 24A12667   doan: 24A2667    data/test_128\24A12667_0001.jpg
+   that: 26B00487   doan: 50H360491  data/test_128\26B00487_0001.jpg
+   that: 26C08983   doan: 73C0917    data/test_128\26C08983_0001.jpg
+   that: 29A01514   doan: 29A0324    data/test_128\29A01514_0001.jpg
+   that: 29A01668   doan: 29A015668  data/test_128\29A01668_0001.jpg
+   that: 29A02007   doan: 29004      data/test_128\29A02007_0001.jpg
+   that: 29A02684   doan: 29A0264    data/test_128\29A02684_0001.jpg
+   that: 29A02786   doan: 29A0276    data/test_128\29A02786_0001.jpg
+   that: 29A10062   doan: 79A100627  data/test_128\29A10062_0001.jpg
+   that: 29A44039   doan: 29A46039   data/test_128\29A44039_0001.jpg
+   that: 29A97701   doan: 25A27G31   data/test_128\29A97701_0001.jpg
+   that: 29B16125   doan: 29B160H2   data/test_128\29B16125_0001.jpg
+   that: 29B19722   doan: 297        data/test_128\29B19722_0001.jpg
+   that: 29B21223   doan: 5A96422    data/test_128\29B21223_0001.jpg
+   that: 29B30977   doan: 29B3977    data/test_128\29B30977_0001.jpg
+   that: 29B50642   doan: 245094     data/test_128\29B50642_0001.jpg
+================================================================
+Da ghi chi tiet tung anh vao: eval_report.csv
+================================================================
+TOM TAT: tong 128 bien
+   Doan DUNG  : 99 bien
+   Doan SAI   : 29 bien
+   Ty le dung : 77.34%
+================================================================
+
+==============================================================================
+Ket thuc   : 2026-12-16 09:49:13  (chay 3.0 s)
+Ket qua    : OK
+==============================================================================
