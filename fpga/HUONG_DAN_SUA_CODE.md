@@ -132,33 +132,33 @@ Muốn vượt giới hạn nào thì sửa đúng chỗ ở cột "Quy định 
 
 | Đại lượng | Giới hạn | Quy định tại | Hiện dùng |
 |------------------------------|--------------------|----------------------------------------|--------------|
-| Số lệnh trong bảng (kể cả HEAD, END) | ≤ 32 | `op_idx` 5 bit: `lprnet_core.v:45`; `idx` 5 bit: `lprnet_op_rom.v:8` | 24 |
-| Mã loại lệnh `op_type` | 3 bit: 0–4 đã dùng, **5, 6, 7 còn trống** | `lprnet_core.v:63`, `lprnet_op_rom.v:9` | 0–4 |
-| `hin`, `win`, `hout`, `wout` | ≤ 127 | 7 bit: `lprnet_core.v:48`, cổng engine | 94 |
-| Số nhóm 16 kênh ra của conv `coutg` (= `outw`) | ≤ 31 (≤ 496 kênh) | `.coutg(op_outw[4:0])` `lprnet_core.v:118`; `coutw` 6 bit `conv_engine.v:158` | 16 |
-| Số từ 8 kênh vào `cinw` | ≤ 63 (≤ 504 kênh) | 6 bit `lprnet_core.v:49` | 32 |
-| `kh`, `kw` | ≤ 15; `kh*kw` ≤ 255 | 4 bit; `khkw` 8 bit `conv_engine.v:62` | 13×1 |
+| Số lệnh trong bảng (kể cả HEAD, END) | ≤ 32 | `op_idx` 5 bit: `lprnet_core.v:55`; `idx` 5 bit: `lprnet_op_rom.v:15` | 24 |
+| Mã loại lệnh `op_type` | 3 bit: 0–4 đã dùng, **5, 6, 7 còn trống** | `lprnet_core.v:78`, `lprnet_op_rom.v:16` | 0–4 |
+| `hin`, `win`, `hout`, `wout` | ≤ 127 | 7 bit: `lprnet_core.v:58`, cổng engine | 94 |
+| Số nhóm 16 kênh ra của conv `coutg` (= `outw`) | ≤ 31 (≤ 496 kênh) | `.coutg(op_outw[4:0])` `lprnet_core.v:148`; `coutw` 6 bit `conv_engine.v:186` | 16 |
+| Số từ 8 kênh vào `cinw` | ≤ 63 (≤ 504 kênh) | 6 bit `lprnet_core.v:59` | 32 |
+| `kh`, `kw` | ≤ 15; `kh*kw` ≤ 255 | 4 bit; `khkw` 8 bit `conv_engine.v:72` | 13×1 |
 | Padding `ph`, `pw` (đối xứng) | ≤ 3 | 2 bit | 1 |
 | Stride pool `sh`, `sw` | ≤ 7 | 3 bit | 5 |
-| Bước chọn kênh MaxPool `sd` | chỉ 1, 2, 4 | `case (sd)` `pool_engine.v:87` | 1/2/4 |
+| Bước chọn kênh MaxPool `sd` | chỉ 1, 2, 4 | `case (sd)` `pool_engine.v:105` | 1/2/4 |
 | Stride conv | **chỉ 1** | conv engine không có cổng `sh/sw` | 1 |
-| `hin*win`, `hout*wout` | < 16384 | `s2_pix`, `s1_opix` 14 bit (`conv_engine.v:88,84`) | 2256 |
-| Một feature map (mỗi buffer A/B) | ≤ 32768 từ 64 bit | `lprnet_fmap_ram #(.AW(15))` `lprnet_core.v:72,74` | 28800 (20×90×16) |
-| ROM trọng số | ≤ 4096 từ 1024 bit | `wbase` 12 bit; `DEPTH(2692)` `lprnet_core.v:79` | 2692 |
-| ROM tham số requant | ≤ 128 từ | `pbase` 7 bit; `DEPTH(93)` `lprnet_core.v:84` | 93 |
-| ROM trọng số head | ≤ 256 từ | `hw_addr` 8 bit; `DEPTH(186)` `lprnet_core.v:89` | 186 = 3×62 |
-| RAM global context | ≤ 8192 từ 128 bit | `lprnet_sdp_ram #(.AW(13))` + `gc_waddr[12:0]` `lprnet_core.v:97–98` | 4×18×62 = 4464 |
-| `GC_WORDS` / `goff` | ≤ 127 / ≤ 63 | `GCW` 7 bit `head.v:53`; `goff` 6 bit | 62 / 56 |
-| Tổng cửa sổ GCPOOL mỗi kênh | ≤ 65535 → diện tích cửa sổ ≤ 257 | `sum_c` 16 bit/kênh `pool_engine.v:95` | 40 |
-| Địa chỉ logits `{w, cls}` | T ≤ 32, số lớp ≤ 64 | `lg_waddr <= {w, cls}` `head.v:269`; RAM AW 11 | 18 / 38 |
-| ROM tham số head `hp` | 64 từ: 0–47 = HB, 48–51 = Kfix, 52–55 = SH | `head.v:56,178,183`; `lprnet_fpga.py:451–454` | đầy |
-| Chiều dài chuỗi `dec_len` | ≤ 31 | 5 bit `lprnet_core.v:42` | ≤ 18 |
+| `hin*win`, `hout*wout` | < 16384 | `s2_pix`, `s1_opix` 14 bit (`conv_engine.v:101,97`) | 2256 |
+| Một feature map (mỗi buffer A/B) | ≤ 32768 từ 64 bit | `lprnet_fmap_ram #(.AW(15))` `lprnet_core.v:90,93` | 28800 (20×90×16) |
+| ROM trọng số | ≤ 4096 từ 1024 bit | `wbase` 12 bit; `DEPTH(2692)` `lprnet_core.v:100` | 2692 |
+| ROM tham số requant | ≤ 128 từ | `pbase` 7 bit; `DEPTH(93)` `lprnet_core.v:106` | 93 |
+| ROM trọng số head | ≤ 256 từ | `hw_addr` 8 bit; `DEPTH(186)` `lprnet_core.v:112` | 186 = 3×62 |
+| RAM global context | ≤ 8192 từ 128 bit | `lprnet_sdp_ram #(.AW(13))` + `gc_waddr[12:0]` `lprnet_core.v:120–98` | 4×18×62 = 4464 |
+| `GC_WORDS` / `goff` | ≤ 127 / ≤ 63 | `GCW` 7 bit `head.v:63`; `goff` 6 bit | 62 / 56 |
+| Tổng cửa sổ GCPOOL mỗi kênh | ≤ 65535 → diện tích cửa sổ ≤ 257 | `sum_c` 16 bit/kênh `pool_engine.v:118` | 40 |
+| Địa chỉ logits `{w, cls}` | T ≤ 32, số lớp ≤ 64 | `lg_waddr <= {w, cls}` `head.v:323`; RAM AW 11 | 18 / 38 |
+| ROM tham số head `hp` | 64 từ: 0–47 = HB, 48–51 = Kfix, 52–55 = SH | `head.v:66,213,218`; `lprnet_fpga.py:451–454` | đầy |
+| Chiều dài chuỗi `dec_len` | ≤ 31 | 5 bit `lprnet_core.v:49` | ≤ 18 |
 | Chỉ số ký tự | ≤ 63 | 6 bit trong `idx_flat`/`dec_flat` | 0–37 |
-| Số pixel ảnh vào | ≤ 4096 | `img_addr` 12 bit `axi_top.v:62`, `core.v:35` | 2256 |
-| Không gian địa chỉ AXI | 64 KB | `s_axi_awaddr/araddr [15:0]` `axi_top.v:27,38`; `range 64K` `create_project.tcl:77` | 64 KB |
-| Bộ đếm chu kỳ | 32 bit (≈ 42,9 s @100 MHz) | `cycles` `core.v:32` | 1,62 M |
+| Số pixel ảnh vào | ≤ 4096 | `img_addr` 12 bit `axi_top.v:77`, `core.v:42` | 2256 |
+| Không gian địa chỉ AXI | 64 KB | `s_axi_awaddr/araddr [15:0]` `axi_top.v:35,46`; `range 64K` `create_project.tcl:77` | 64 KB |
+| Bộ đếm chu kỳ | 32 bit (≈ 42,9 s @100 MHz) | `cycles` `core.v:39` | 1,62 M |
 | Bộ cộng dồn conv | int32 | `acc` 16×32 bit; Python `assert` tại `lprnet_fpga.py:309` | — |
-| Hệ số requant `M`, `S` | M ≤ 16 bit không dấu, S ≤ 47 | `q1_m` 16 bit, `q1_s` 6 bit `conv_engine.v:246–247`; tích 48 bit | M < 2¹⁵ |
+| Hệ số requant `M`, `S` | M ≤ 16 bit không dấu, S ≤ 47 | `q1_m` 16 bit, `q1_s` 6 bit `conv_engine.v:290–247`; tích 48 bit | M < 2¹⁵ |
 
 ---
 
@@ -186,7 +186,7 @@ Muốn vượt giới hạn nào thì sửa đúng chỗ ở cột "Quy định 
   * 4 file `mem/lprnet_*.mem` và `mem/lprnet_q.pkl` được ghi đè.
   * Kích thước không đổi, vì `write_mem_files` có `assert len(wl) == WMEM_WORDS and len(pl) == PMEM_WORDS`.
   * Phải tạo lại `test_expected.mem` (`make_test_vector.py`) và `test_set_info.mem` (`make_test_set.py`), vì kết quả mong đợi đổi theo trọng số.
-  * Trên board: trọng số nằm trong bitstream (ROM khởi tạo bằng `$readmemh`, `lprnet_mem.v:48`), nên phải **build lại bitstream**.
+  * Trên board: trọng số nằm trong bitstream (ROM khởi tạo bằng `$readmemh`, `lprnet_mem.v:63`), nên phải **build lại bitstream**.
 * **Kiểm tra:** `[TB] PASS`, `RTL khop mo hinh Python: N/N`.
 
 #### TH2. Đổi cách lượng tử hóa / calibration
@@ -206,9 +206,9 @@ Muốn vượt giới hạn nào thì sửa đúng chỗ ở cột "Quy định 
 * **1 ảnh:** `make_test_vector.py --image <anh>`. Lệnh này ghi cả `sw/baremetal/test_image.h`.
 * **Nhiều ảnh:** `make_test_set.py --image_dir <thu_muc> --num N`. Hai chỗ **phải bằng nhau**:
   * `python/make_test_set.py:32` → `MAX_IMG = 64`
-  * `tb/tb_lprnet_multi.v:17` → `parameter MAX_IMG = 64;`
+  * `tb/tb_lprnet_multi.v:22` → `parameter MAX_IMG = 64;`
 
-  Ví dụ chạy 128 ảnh thì sửa cả hai thành `128`. Mảng testbench `img [0:MAX_IMG*2256-1]` và `info [0:1+MAX_IMG*38-1]` (dòng 82–83) tự giãn theo.
+  Ví dụ chạy 128 ảnh thì sửa cả hai thành `128`. Mảng testbench `img [0:MAX_IMG*2256-1]` và `info [0:1+MAX_IMG*38-1]` (dòng 102–103) tự giãn theo.
 * **Lưu ý:** xsim mất khoảng 30 giây/ảnh (log 128 ảnh: ~1 giờ 09 phút). `tb_lprnet.v` có timeout 200 ms mô phỏng (dòng ~146), dư cho 16,2 ms/ảnh.
 
 #### TH4. Đổi số kênh của một lớp conv
@@ -250,7 +250,7 @@ Ví dụ đổi lớp 3 (`backbone.4.block.0`) từ 32 lên 48 kênh ra.
      ```
      Đây là các conv thứ 0, 4, 12, 14, tức lệnh 0, 6, 16, 20. Thêm hoặc bớt conv đứng trước các lớp này thì **phải đổi các chỉ số**, nếu không head sẽ sai scale. RTL vẫn khớp Python, nhưng độ chính xác giảm mạnh.
   3. Tổng số lệnh ≤ 32. Nếu vượt, phải nới `op_idx` thành 6 bit:
-     * `lprnet_core.v:45` → `reg [5:0] op_idx;`, và các hằng `5'd0`, `5'd1` ở dòng 179, 195, 212;
+     * `lprnet_core.v:55` → `reg [5:0] op_idx;`, và các hằng `5'd0`, `5'd1` ở dòng 226, 243, 260;
      * `write_op_rom()`: `input wire [4:0] idx` → `[5:0]`, và `5'd%-2d` → `6'd%-2d`.
   4. Sửa `DEPTH` như TH4.
 * **Kiểm tra:** `check_limits.py`, rồi quy trình mục 0.
@@ -260,29 +260,29 @@ Ví dụ đổi lớp 3 (`backbone.4.block.0`) từ 32 lên 48 kênh ra.
 * **Sửa ở đâu:** các tham số `kh, kw, ph, pw` của `_conv(...)`. `hout`/`wout` được tính tự động (`hin + 2*ph - kh + 1`).
 * **Ràng buộc:**
   * `kh, kw ≤ 15`; `kh*kw ≤ 255`; `ph, pw ≤ 3`.
-  * Padding luôn **đối xứng** (`s1_iy = oh + ky - ph` tại `conv_engine.v:189`). Muốn padding lệch một phía thì phải thêm trường mới vào op ROM (xem TH20 về cách thêm trường).
+  * Padding luôn **đối xứng** (`s1_iy = oh + ky - ph` tại `conv_engine.v:221`). Muốn padding lệch một phía thì phải thêm trường mới vào op ROM (xem TH20 về cách thêm trường).
   * Các lớp sau phải được cập nhật `hin/win` theo `hout/wout` mới.
 * **Kéo theo:** `DEPTH` (TH4) và huấn luyện lại.
 
 #### TH7. Đổi MaxPool (stride, bước chọn kênh `sd`, kích thước cửa sổ)
 
 * **Sửa ở đâu:** `_maxpool(src, dst, hin, win, cinw, sh, sw, sd)` trong `OPS`.
-  * `sh, sw ≤ 7`; `sd ∈ {1, 2, 4}` (`case (sd)` tại `pool_engine.v:87–91`).
+  * `sh, sw ≤ 7`; `sd ∈ {1, 2, 4}` (`case (sd)` tại `pool_engine.v:105–91`).
   * Cửa sổ 3×3 được cố định trong helper Python `_maxpool` (`kh=3, kw=3`), nhưng engine nhận `kh/kw` tùy ý. Muốn cửa sổ khác thì thêm tham số `k` cho `_maxpool` và `_maxpool_int` (`range(3)` → `range(k)`).
 * **Giới hạn ẩn: MaxPool luôn ra 64 kênh** (8 từ):
   ```verilog
-  .ocw(is_gc ? op_cinw : 6'd8),          // lprnet_core.v:131
+  .ocw(is_gc ? op_cinw : 6'd8),          // lprnet_core.v:163
   ```
   Python cũng cố định `outw=8` trong `_maxpool`. LPRNet gốc thỏa điều này (cả 3 MaxPool đều ra 64 kênh). Muốn MaxPool giữ `cinw/sd` từ thì sửa:
   ```verilog
-  .ocw(is_gc ? op_cinw : op_outw[5:0]),   // lprnet_core.v:131
+  .ocw(is_gc ? op_cinw : op_outw[5:0]),   // lprnet_core.v:163
   ```
   ```python
   # _maxpool trong lprnet_fpga.py
   return dict(type=MAXPOOL, ..., outw=cinw // sd, ...)
   ```
   `_maxpool_int` đã tổng quát (`x[::sd]`), nên không cần sửa.
-* **Muốn `sd = 3` hoặc `8`:** thêm nhánh vào `case (sd)` ở `pool_engine.v:87`. Quy tắc: lane `j` của từ ra lấy kênh `(cwo*8 + j)*sd`, nằm ở từ `cwo*sd + j*sd/8`, lane `(j*sd) % 8`. Với `sd` không phải lũy thừa của 2 thì công thức `s1_wsel <= cwo*sd + sub` (dòng 149) cũng phải sửa.
+* **Muốn `sd = 3` hoặc `8`:** thêm nhánh vào `case (sd)` ở `pool_engine.v:105`. Quy tắc: lane `j` của từ ra lấy kênh `(cwo*8 + j)*sd`, nằm ở từ `cwo*sd + j*sd/8`, lane `(j*sd) % 8`. Với `sd` không phải lũy thừa của 2 thì công thức `s1_wsel <= cwo*sd + sub` (dòng 181) cũng phải sửa.
 
 #### TH8. Đổi bảng ký tự, giữ nguyên số lớp (38)
 
@@ -290,8 +290,8 @@ Ví dụ đổi lớp 3 (`backbone.4.block.0`) từ 32 lên 48 kênh ra.
   * `python/export_fpga.py:34` `CHARS = [...]`, dùng cho nhãn và test set;
   * `sw/pynq/lprnet_zcu104.py:34` `CHARS = [...]`;
   * `sw/baremetal/main.c:30` `static const char *CHARS[38]`;
-  * `tb/tb_lprnet.v` và `tb/tb_lprnet_multi.v:68–80`, hàm `ch()`. Mã 36 = "Đ" được in theo UTF-8 `16'hC490`.
-* **Ràng buộc:** lớp **cuối cùng** (37) là blank CTC (`BLANK = NUM_CLASSES - 1`, `lprnet_fpga.py:30`; `localparam BLANK = 6'd37`, `head.v:51`).
+  * `tb/tb_lprnet.v` và `tb/tb_lprnet_multi.v:84–80`, hàm `ch()`. Mã 36 = "Đ" được in theo UTF-8 `16'hC490`.
+* **Ràng buộc:** lớp **cuối cùng** (37) là blank CTC (`BLANK = NUM_CLASSES - 1`, `lprnet_fpga.py:30`; `localparam BLANK = 6'd37`, `head.v:61`).
 * Mô hình phải được huấn luyện với đúng thứ tự ký tự này.
 
 #### TH9. Đổi các nhánh global context (cửa sổ avgpool, kênh nguồn)
@@ -305,24 +305,24 @@ LPRNet ghép 4 nhánh (f0, f1, f2, f3) vào head. Ở phần cứng, mỗi nhán
      ```
      `goff` của nhánh sau = `goff + so_tu` của nhánh trước. `GC_WORDS` (dòng 32) = tổng số từ = 62.
   2. Các lệnh `_gc(src, hin, win, cw, kh, kw, sh, sw, grp)` trong `OPS`. Đầu ra **bắt buộc 4×18** (`hout=4, wout=18`).
-  3. Bảng `goff/gnw` cứng trong head, `rtl/lprnet_head.v:97–106`:
+  3. Bảng `goff/gnw` cứng trong head, `rtl/lprnet_head.v:116–124`:
      ```verilog
      2'd0: begin goff = 6'd0;  gnw = 6'd8;  end
      2'd1: begin goff = 6'd8;  gnw = 6'd16; end
      2'd2: begin goff = 6'd24; gnw = 6'd32; end
      default: begin goff = 6'd56; gnw = 6'd6; end
      ```
-     và `localparam GCW = 7'd62;` (`head.v:53`) = `GC_WORDS`.
+     và `localparam GCW = 7'd62;` (`head.v:63`) = `GC_WORDS`.
   4. Trong `quantize_model()`:
      * `kidx = [(0, 64), (64, 192), (192, 448), (448, 486)]` (dòng 223): khoảng kênh của từng nhánh trong `container.0.weight`;
      * `gscale` (dòng 222): xem TH5.
 * **Kéo theo:**
-  * `HW_WORDS = 3 * GC_WORDS` thay đổi, nên phải sửa `DEPTH(186)` của `u_hwrom` (`core.v:89`). Ràng buộc `hw_addr` ≤ 255, tức `GC_WORDS ≤ 85`.
+  * `HW_WORDS = 3 * GC_WORDS` thay đổi, nên phải sửa `DEPTH(186)` của `u_hwrom` (`core.v:112`). Ràng buộc `hw_addr` ≤ 255, tức `GC_WORDS ≤ 85`.
   * RAM GC cần `4*18*GC_WORDS ≤ 8192`.
-  * Diện tích cửa sổ ≤ 257 (tổng 16 bit/kênh trong `pool_engine.v:95`). Muốn lớn hơn thì nới `sum_c`/`acc_sum` lên 20 bit và `out_wdata_gc` (cùng RAM GC `DW`) tương ứng.
+  * Diện tích cửa sổ ≤ 257 (tổng 16 bit/kênh trong `pool_engine.v:118`). Muốn lớn hơn thì nới `sum_c`/`acc_sum` lên 20 bit và `out_wdata_gc` (cùng RAM GC `DW`) tương ứng.
 * **Muốn 5 nhánh trở lên:**
   * `g`, `ss_sel`, `R0..R3`, `SH0..SH3` trong head chỉ có 4 phần tử (2 bit). Phải nới `g` lên 3 bit, thêm `ss4`, thêm `R4`, `SH4`.
-  * Trong core thêm `ss4`, nới `case (op_grp)` (`core.v:186`) và trường `grp` lên 3 bit trong `write_op_rom`.
+  * Trong core thêm `ss4`, nới `case (op_grp)` (`core.v:233`) và trường `grp` lên 3 bit trong `write_op_rom`.
   * Dời vị trí Kfix/SH trong ROM `hp` (TH13).
 
 ### Mức 2: sửa số học / luồng dữ liệu RTL
@@ -353,14 +353,14 @@ Conv engine hiện chỉ hỗ trợ stride 1. Op ROM **đã có** trường `sh/
             (s1_ix >= 0) && (s1_ix < $signed({5'b0, win}));
   ```
   Lưu ý: không viết `{3'b000, oh * sh}`. Trong phép ghép `{}`, tích `oh*sh` chỉ có 7 bit và sẽ bị cắt.
-* **Core** `lprnet_core.v:116–119`: thêm `.sh(op_sh), .sw(op_sw)` vào `u_conv`.
+* **Core** `lprnet_core.v:145–119`: thêm `.sh(op_sh), .sw(op_sw)` vào `u_conv`.
 * **Python:**
   * `_conv()`: `hout=(hin + 2*ph - kh)//sh + 1` và tương tự `wout`; thêm `sh, sw` vào dict;
   * `_conv_int()`: lấy mẫu `cols[:, ky, kx] = xp[:cin, ky:ky+sh*(Ho-1)+1:sh, kx:kx+sw*(Wo-1)+1:sw]`.
 
 #### TH11. Bỏ ReLU ở một lớp, hoặc cho đầu ra conv có dấu
 
-* **Hiện tại:** ReLU nằm trong phép kẹp 0..255 ở Q3, `conv_engine.v:135–139`:
+* **Hiện tại:** ReLU nằm trong phép kẹp 0..255 ở Q3, `conv_engine.v:155–139`:
   ```verilog
   t_r = (t_p + ((48'sd1 <<< t_s) >>> 1)) >>> t_s;
   if (t_r < 0)          q3_c[o*8 +: 8] = 8'd0;
@@ -385,7 +385,7 @@ Conv engine hiện chỉ hỗ trợ stride 1. Op ROM **đã có** trường `sh/
          else q3_c[o*8 +: 8] = t_r[7:0];
      end
      ```
-  4. Lớp **sau** lớp không-ReLU phải có `signed=1`, để engine mở rộng dấu (`t_a = {in_signed & a_r[i*8+7], ...}`, dòng 119). MaxPool/GCPOOL hiện so sánh và cộng **không dấu**, nên không đặt chúng ngay sau lớp có dấu.
+  4. Lớp **sau** lớp không-ReLU phải có `signed=1`, để engine mở rộng dấu (`t_a = {in_signed & a_r[i*8+7], ...}`, dòng 136). MaxPool/GCPOOL hiện so sánh và cộng **không dấu**, nên không đặt chúng ngay sau lớp có dấu.
   5. **Python:**
      * `_conv_int`: `np.clip(y, -128, 127)` khi `relu=0`;
      * `quantize_model`: scale của lớp đó = `max|x| / 127` thay vì `/255`.
@@ -394,7 +394,7 @@ Conv engine hiện chỉ hỗ trợ stride 1. Op ROM **đã có** trường `sh/
 
 * **Bố cục 1 từ tham số** (64 bit/kênh, 16 kênh/từ 1024 bit):
   * Python `lprnet_fpga.py:442`: `(b & 0xffffffff) | (M << 32) | (S << 48)`.
-  * RTL `conv_engine.v:245–247`:
+  * RTL `conv_engine.v:289–247`:
     ```verilog
     q1_sum <= res + p_data[o*64 +: 32];      // bias int32
     q1_m   <= p_data[o*64+32 +: 16];         // M (khong dau)
@@ -479,7 +479,7 @@ T = 18 do lớp conv 1×13 cuối tạo ra. Con số này được viết cứng
 * **Giới hạn:**
   * T ≤ 32 (`w` 5 bit, địa chỉ logits `{w, cls}` = 11 bit);
   * vùng đọc `0x100`/`0x200` chỉ có 64 từ (`raddr[7:2]`).
-  * Nếu T > 32: nới `lg_waddr` và RAM logits (`AW(11)` → `AW(12)`, `core.v:103`), nới `logit_raddr <= s_axi_araddr[13:2]` (`axi_top.v:129`), và dời vùng logits trong bản đồ AXI.
+  * Nếu T > 32: nới `lg_waddr` và RAM logits (`AW(11)` → `AW(12)`, `core.v:127`), nới `logit_raddr <= s_axi_araddr[13:2]` (`axi_top.v:157`), và dời vùng logits trong bản đồ AXI.
 * **RAM GC:** `4*T*GC_WORDS ≤ 8192`.
 
 #### TH16. Đổi kích thước ảnh vào (hiện 94×24)
@@ -499,7 +499,7 @@ T = 18 do lớp conv 1×13 cuối tạo ra. Con số này được viết cứng
    * `main.c:48` `24 * 94`;
    * `lprnet_zcu104.py:56–57` `(24, 94)`.
 4. **RTL, nếu > 4096 pixel:**
-   * `img_addr` 12 bit (`axi_top.v:62`, `core.v:35`).
+   * `img_addr` 12 bit (`axi_top.v:77`, `core.v:42`).
    * Vùng ảnh `0x8000–0xFFFF` đã có sẵn 8192 từ, nên chỉ cần:
      ```verilog
      // lprnet_axi_top.v
@@ -515,7 +515,7 @@ T = 18 do lớp conv 1×13 cuối tạo ra. Con số này được viết cứng
 
 * **Hiện tại:**
   * khi train: `x = (p − 127,5)/128` (`preprocess_float`, dòng 290);
-  * phần cứng nạp `q = p − 128` bằng cách đảo bit MSB, `lprnet_core.v:162`:
+  * phần cứng nạp `q = p − 128` bằng cách đảo bit MSB, `lprnet_core.v:200`:
     ```verilog
     fa_wdata = {40'd0, img_bgr[23:16] ^ 8'h80, img_bgr[15:8] ^ 8'h80, img_bgr[7:0] ^ 8'h80};
     ```
@@ -538,8 +538,8 @@ T = 18 do lớp conv 1×13 cuối tạo ra. Con số này được viết cứng
 Ràng buộc 8 bit có ở mọi tầng:
 
 * **Feature map:** 1 từ 64 bit = 8 kênh × 8 bit (`lprnet_fmap_ram DW(64)`).
-* **Trọng số:** 1 từ 1024 bit = 16 ra × 8 vào × 8 bit (`DW(1024)`, `w_r[(o*8+i)*8 +: 8]`, `conv_engine.v:120`).
-* **MAC:** `t_a` 9 bit, `t_w` 8 bit, `t_sum` 20 bit (`conv_engine.v:109–125`).
+* **Trọng số:** 1 từ 1024 bit = 16 ra × 8 vào × 8 bit (`DW(1024)`, `w_r[(o*8+i)*8 +: 8]`, `conv_engine.v:137`).
+* **MAC:** `t_a` 9 bit, `t_w` 8 bit, `t_sum` 20 bit (`conv_engine.v:126–125`).
 * **MaxPool / GC:** lane 8 bit; tổng 16 bit.
 * **Python:**
   * `write_mem_files`: `_hex_word(lanes, 8)`;
@@ -566,7 +566,7 @@ Các chỗ gắn với con số 16 và 8:
 Ví dụ lên **32 kênh ra** (256 MAC/chu kỳ, gấp đôi DSP):
 
 * vòng `o < 32`;
-* `w_data`/`p_data` 2048 bit (`DW(2048)` ở `core.v:79,84`; `w_r` 2048);
+* `w_data`/`p_data` 2048 bit (`DW(2048)` ở `core.v:100,106`; `w_r` 2048);
 * ghi 4 từ mỗi nhóm (thay `wr_hi` bằng bộ đếm 2 bit);
 * `coutw <= {coutg, 2'b00}`, `s2_oa <= s1_opix*coutw + {s1_og, 2'b00}`;
 * Python: nhóm 32 (`range(32)`, `outw = ceil(Cout/32)`).
@@ -610,13 +610,13 @@ Dùng `report_resources.py` / báo cáo Vivado để xem DSP48E2 (XCZU7EV có 17
   * dòng 45 `(* rom_style = "block" *)` cho ROM;
   * dòng 68 `(* ram_style = "block" *)` cho RAM GC/logits → `"distributed"` cho RAM nhỏ.
 * **Chức năng không đổi**, nếu vẫn giữ đọc đồng bộ trễ **1 chu kỳ**. Mọi engine đều giả định trễ 1 chu kỳ.
-* Nếu bật thanh ghi đầu ra (trễ 2 chu kỳ, cho tần số cao hơn), phải thêm 1 tầng pipeline trước S4b của conv engine và trước S5 của pool engine, đồng thời dời `rwait` (`axi_top.v:130`) cho RAM logits.
+* Nếu bật thanh ghi đầu ra (trễ 2 chu kỳ, cho tần số cao hơn), phải thêm 1 tầng pipeline trước S4b của conv engine và trước S5 của pool engine, đồng thời dời `rwait` (`axi_top.v:158`) cho RAM logits.
 * Ước lượng: buffer A/B = 2 × 32768 × 64 bit = 4 Mb. Chuyển sang BRAM tốn khoảng 128 BRAM36 (XCZU7EV có 312).
 
 #### TH22. Đổi giải mã đầu ra (CTC)
 
 * **Hiện tại:** CTC greedy (bỏ lặp, bỏ blank) chạy trong phần cứng.
-  * RTL: H_CTC, `rtl/lprnet_head.v:291–300`:
+  * RTL: H_CTC, `rtl/lprnet_head.v:351–300`:
     ```verilog
     if (cur_idx != prev && cur_idx != BLANK) begin
         dec_flat[dec_len*6 +: 6] <= cur_idx;
@@ -691,8 +691,8 @@ end
 #### TH25. Dùng ngắt thay cho vòng chờ (polling)
 
 * **Hiện tại:**
-  * `assign irq_done = done;` (`axi_top.v:76`), nối vào `pl_ps_irq0` (`create_project.tcl:72`);
-  * `done` giữ mức 1 tới lần `start` sau (`core.v:195`);
+  * `assign irq_done = done;` (`axi_top.v:93`), nối vào `pl_ps_irq0` (`create_project.tcl:72`);
+  * `done` giữ mức 1 tới lần `start` sau (`core.v:243`);
   * C và PYNQ đang **polling** `REG_STATUS & 2` (`main.c:53`, `lprnet_zcu104.py:88`).
 * **Vấn đề:** ngắt mức không tự xóa, nên ISR sẽ bị gọi liên tục. Nên thêm cờ "chờ xử lý" xóa bằng ghi 1 (W1C):
   ```verilog
@@ -717,7 +717,7 @@ end
 
 #### TH26. Sửa kênh ghi AXI cho đúng chặt chẽ chuẩn
 
-* **Hiện tại** (`axi_top.v:89–92`): `BVALID` được bật **cùng chu kỳ** với `AWREADY/WREADY`. Chuẩn AXI yêu cầu slave chỉ bật `BVALID` **sau khi** cả hai handshake AW và W đã hoàn tất.
+* **Hiện tại** (`axi_top.v:111–92`): `BVALID` được bật **cùng chu kỳ** với `AWREADY/WREADY`. Chuẩn AXI yêu cầu slave chỉ bật `BVALID` **sau khi** cả hai handshake AW và W đã hoàn tất.
 * Mô phỏng vẫn đúng, vì testbench chờ `awready && wready` rồi mới chờ `bvalid`. Interconnect thực tế thường cũng chấp nhận.
 * Nếu muốn chắc chắn, hoặc khi gắn AXI Protocol Checker, hãy dời `BVALID` 1 chu kỳ:
   ```verilog

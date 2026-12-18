@@ -481,32 +481,63 @@ def write_image_mem(img_u8, path):
 
 
 def write_op_rom(path):
-    """Sinh fpga/rtl/lprnet_op_rom.v tu bang OPS (de Python va Verilog luon khop nhau)."""
+    """Sinh fpga/rtl/lprnet_op_rom.v tu bang OPS (de Python va Verilog luon khop nhau).
+    Moi dong code Verilog sinh ra deu kem 1 dong ghi chu giai thich."""
+    bar = '// ' + '=' * 76
+    ibar = '    // ' + '=' * 72
     L = []
     L.append('// File nay duoc SINH TU DONG boi fpga/python/gen_op_rom.py tu bang OPS trong lprnet_fpga.py.')
     L.append('// Khong sua tay - sua OPS trong Python roi chay lai gen_op_rom.py.')
     L.append('//')
     L.append('// Bang lenh cua bo tang toc: moi dong la 1 lop (conv / maxpool / global-context pool / head).')
     L.append('// op_type: 0=CONV 1=MAXPOOL 2=GCPOOL 3=HEAD 4=END ; src/dst: 0=buffer A, 1=buffer B')
-    L.append('`timescale 1ns / 1ps')
-    L.append('module lprnet_op_rom (')
-    L.append('    input  wire [4:0]  idx,')
-    for decl in ('[2:0]  op_type', '       src', '       dst', '       in_signed', '[6:0]  hin', '[6:0]  win',
-                 '[5:0]  cinw', '[6:0]  hout', '[6:0]  wout', '[6:0]  outw', '[3:0]  kh', '[3:0]  kw',
-                 '[1:0]  ph', '[1:0]  pw', '[2:0]  sh', '[2:0]  sw', '[2:0]  sd', '[11:0] wbase',
-                 '[6:0]  pbase', '[5:0]  goff', '[1:0]  grp'):
-        L.append('    output reg  %s,' % decl)
-    L[-1] = L[-1].rstrip(',')
-    L.append(');')
-    L.append('    always @* begin')
+    L += [bar, '// PHAN 0: THIET LAP CHUNG', bar]
+    L.append('`timescale 1ns / 1ps  // don vi thoi gian 1 ns, do phan giai 1 ps (chi dung khi mo phong)')
+    L += [bar, '// PHAN 1: KHAI BAO MODULE VA CAC CONG',
+          '//     Dau vao: chi so lenh idx. Dau ra: toan bo truong cua lenh do (mach to hop, khong co clock)', bar]
+    L.append('module lprnet_op_rom (                // ROM lenh dang mach to hop: idx -> cac truong cua lenh')
+    L.append('    input  wire [4:0]  idx,           // chi so lenh hien hanh (0..23) do bo dieu khien dua vao')
+    ports = (
+        ('[2:0]  op_type', 'loai lenh: 0=CONV 1=MAXPOOL 2=GCPOOL 3=HEAD 4=END'),
+        ('       src', 'buffer nguon: 0 = A, 1 = B'),
+        ('       dst', 'buffer dich: 0 = A, 1 = B'),
+        ('       in_signed', '1 = dau vao co dau (anh goc INT8), 0 = UINT8 sau ReLU'),
+        ('[6:0]  hin', 'chieu cao feature map vao'),
+        ('[6:0]  win', 'chieu rong feature map vao'),
+        ('[5:0]  cinw', 'so tu 64 bit (nhom 8 kenh) moi pixel vao'),
+        ('[6:0]  hout', 'chieu cao dau ra'),
+        ('[6:0]  wout', 'chieu rong dau ra'),
+        ('[6:0]  outw', 'CONV: so nhom 16 kenh ra; pool: so tu ra moi pixel'),
+        ('[3:0]  kh', 'chieu cao kernel / cua so'),
+        ('[3:0]  kw', 'chieu rong kernel / cua so'),
+        ('[1:0]  ph', 'padding theo chieu cao'),
+        ('[1:0]  pw', 'padding theo chieu rong'),
+        ('[2:0]  sh', 'buoc nhay (stride) theo chieu cao (pooling)'),
+        ('[2:0]  sw', 'buoc nhay theo chieu rong (pooling)'),
+        ('[2:0]  sd', 'buoc nhay theo kenh cua MaxPool3d (1, 2 hoac 4)'),
+        ('[11:0] wbase', 'dia chi tu trong so dau tien cua lop trong ROM trong so'),
+        ('[6:0]  pbase', 'dia chi tu tham so requantization dau tien cua lop'),
+        ('[5:0]  goff', 'GCPOOL: vi tri tu bat dau cua nhanh trong RAM global context'),
+        ('[1:0]  grp', 'GCPOOL: so thu tu nhanh global context (0..3)'),
+    )
+    for k, (decl, c) in enumerate(ports):
+        code = '    output reg  %s%s' % (decl, ',' if k < len(ports) - 1 else '')
+        L.append('%-38s// %s' % (code, c))
+    L.append(');                                    // ket thuc danh sach cong')
+    L += [ibar, '    // PHAN 2: GIAI MA LENH', '    //     Mac dinh moi truong = 0 va op_type = END; case chon dung dong lenh theo idx', ibar]
+    L.append('    always @* begin                   // khoi to hop: dau ra doi ngay khi idx doi')
+    L.append('        // gan mac dinh 0 cho moi truong de khong suy ra latch')
     L.append("        {op_type,src,dst,in_signed,hin,win,cinw,hout,wout,outw,kh,kw,ph,pw,sh,sw,sd,wbase,pbase,goff,grp} = 0;")
-    L.append('        op_type = 3\'d4;')
-    L.append('        case (idx)')
+    L.append("        op_type = 3'd4;               // mac dinh la lenh END (dung lai)")
+    L.append('        case (idx)                    // chon lenh theo chi so idx')
     names = {CONV: 'CONV', MAXPOOL: 'MAXPOOL', GCPOOL: 'GCPOOL', HEAD: 'HEAD', END: 'END'}
+    ab = 'AB'
     for i, op in enumerate(OPS):
         t = op['type']
         if t in (HEAD, END):
-            L.append("        5'd%-2d: op_type = 3'd%d;   // %s" % (i, t, names[t]))
+            c = 'chay khoi Head: chuan hoa global context, Conv 1x1, ArgMax, CTC' if t == HEAD else \
+                'ket thuc mang: bo dieu khien bat co done'
+            L.append("        5'd%-2d: op_type = 3'd%d;   // lenh %d - %s: %s" % (i, t, i, names[t], c))
             continue
         f = ("op_type=3'd%d; src=1'b%d; dst=1'b%d; in_signed=1'b%d; hin=7'd%d; win=7'd%d; cinw=6'd%d; "
              "hout=7'd%d; wout=7'd%d; outw=7'd%d; kh=4'd%d; kw=4'd%d; ph=2'd%d; pw=2'd%d; sh=3'd%d; sw=3'd%d; "
@@ -517,15 +548,19 @@ def write_op_rom(path):
         if t == CONV:
             desc = 'CONV %dx%d  %dx%dx%d -> %dx%dx%d' % (op['kh'], op['kw'], op['cinw'] * 8, op['hin'], op['win'],
                                                        op['outw'] * 16, op['hout'], op['wout'])
+            how = 'doc buffer %s, ghi buffer %s, trong so tu tu %d, tham so tu tu %d' % (
+                ab[op['src']], ab[op['dst']], op.get('wbase', 0), op.get('pbase', 0))
         elif t == MAXPOOL:
             desc = 'MAXPOOL3x3 s(%d,%d) ch/%d -> 64x%dx%d' % (op['sh'], op['sw'], op['sd'], op['hout'], op['wout'])
+            how = 'doc buffer %s, ghi buffer %s' % (ab[op['src']], ab[op['dst']])
         else:
             desc = 'GCPOOL nhanh %d, cua so %dx%d' % (op['grp'], op['kh'], op['kw'])
-        L.append('        // %s' % desc)
+            how = 'doc buffer %s, ghi tong cua so vao RAM global context tu tu %d' % (ab[op['src']], op.get('goff', 0))
+        L.append('        // lenh %d - %s: %s' % (i, desc, how))
         L.append("        5'd%-2d: begin %s end" % (i, f))
-    L.append("        default: op_type = 3'd4;")
-    L.append('        endcase')
-    L.append('    end')
-    L.append('endmodule')
+    L.append("        default: op_type = 3'd4;      // idx ngoai bang lenh -> coi nhu END")
+    L.append('        endcase                       // ket thuc case chon lenh')
+    L.append('    end                               // ket thuc khoi to hop')
+    L.append('endmodule                             // ket thuc module lprnet_op_rom')
     with open(path, 'w') as fh:
         fh.write('\n'.join(L) + '\n')
