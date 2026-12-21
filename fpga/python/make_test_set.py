@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-MAX_IMG = 64          # phai bang tham so MAX_IMG trong tb_lprnet_multi.v
+MAX_IMG = 128         # phai bang tham so MAX_IMG trong tb_lprnet_multi.v
 
 
 def main():

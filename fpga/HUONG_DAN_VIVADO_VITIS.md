@@ -31,6 +31,8 @@ Phụ lục: [Lỗi thường gặp](#4-lỗi-thường-gặp) · [Tóm tắt l�
 
 ## 1. Chạy mô phỏng (Vivado Simulator)
 
+**Muốn bấm hoàn toàn trên GUI, từng testbench và full model nhiều ảnh, từng bước:** xem [`HUONG_DAN_MO_PHONG_GUI.md`](HUONG_DAN_MO_PHONG_GUI.md).
+
 Hướng dẫn rất chi tiết cho từng testbench (đọc monitor, waveform, lỗi) nằm trong [`tb/HUONG_DAN_TESTBENCH.md`](tb/HUONG_DAN_TESTBENCH.md). Phần này tóm tắt các bước cần làm.
 
 ### 1.1 Chọn testbench
@@ -40,9 +42,9 @@ Hướng dẫn rất chi tiết cho từng testbench (đọc monitor, waveform, 
 | `tb_lprnet_mem`, `tb_lprnet_op_rom` | RAM/ROM, bảng 24 lệnh | vài giây |
 | `tb_lprnet_conv_engine`, `tb_lprnet_pool_engine`, `tb_lprnet_head` | Từng engine | vài giây – 1 phút |
 | `tb_lprnet_axi_top` | Giao tiếp AXI4-Lite, bản đồ thanh ghi | vài giây |
-| `tb_lprnet_core` | Cả lõi, không qua AXI | 10–20 phút |
-| `tb_lprnet` (mặc định) | Cả hệ thống qua AXI, so bit-exact với Python | 10–20 phút |
-| `tb_lprnet_multi` | Nhiều ảnh, tính độ chính xác | vài phút × số ảnh |
+| `tb_lprnet_core` | Cả lõi, không qua AXI | 0,5–2 phút |
+| `tb_lprnet` (mặc định) | Cả hệ thống qua AXI, so bit-exact với Python | 0,5–2 phút |
+| `tb_lprnet_multi` | Nhiều ảnh, tính độ chính xác | 20–40 giây × số ảnh |
 
 Nên chạy các testbench nhỏ trước, rồi mới chạy `tb_lprnet`.
 
@@ -354,7 +356,7 @@ Với Vitis Classic, khi platform có *Generate boot components*, build project 
 |---|---|
 | Mô phỏng dừng ở 1000 ns, không có `PASS` | `xsim.simulate.runtime` chưa đặt `all`. Hoặc gõ `run all` trong Tcl Console |
 | `$readmemh: cannot open file lprnet_*.mem` | File `.mem` chưa có trong project (Simulation Sources với mô phỏng, Design Sources với synthesis/elaborate). Add lại với *File type = Memory Initialization Files* |
-| `Not enough words in the file` (tb_lprnet_multi) | Bình thường: mảng dành cho 64 ảnh nhưng file chỉ có N ảnh |
+| `Not enough words in the file` (tb_lprnet_multi) | Bình thường: mảng dành cho 128 ảnh nhưng file chỉ có N ảnh |
 | Elaborated Design chỉ thấy khối Zynq + `lprnet_0` | Top đang là `system_wrapper`. Dùng `synth_design -rtl -top lprnet_axi_top -name rtl_lprnet` (mục 2.1) |
 | Generate Bitstream ra thiết kế không có Zynq | Đã *Set as Top* `lprnet_axi_top` để xem schematic mà quên đặt lại `system_wrapper` |
 | Lỗi suy ra URAM khi synthesis | Đổi `(* ram_style = "ultra" *)` thành `"block"` trong `rtl/lprnet_mem.v` |

@@ -19,7 +19,7 @@
 // PHAN 1: THAM SO, CLOCK, RESET VA TIN HIEU BUS AXI4-LITE
 // ============================================================================
 module tb_lprnet_multi;      // testbench khong co cong vao/ra
-    parameter MAX_IMG = 64;  // so anh toi da nap duoc (= MAX_IMG trong make_test_set.py)
+    parameter MAX_IMG = 128; // so anh toi da nap duoc (= MAX_IMG trong make_test_set.py)
 
     reg clk = 1'b0;        // clock bat dau o muc 0
     reg aresetn = 1'b0;    // ARESETN = 0: dang reset

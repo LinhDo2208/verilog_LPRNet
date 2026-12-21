@@ -16,6 +16,8 @@ ARM (PS) chỉ ghi ảnh biển số **đã cắt** vào PL qua AXI4-Lite và đ
 >
 > Muốn sửa code (đổi kiến trúc, số học, giao tiếp…) thì sửa ở đâu: xem [`HUONG_DAN_SUA_CODE.md`](HUONG_DAN_SUA_CODE.md) (27 trường hợp, kèm số dòng).
 >
+> Chạy mô phỏng **trên giao diện Vivado** (từng testbench, full model 1 ảnh và nhiều ảnh): xem [`HUONG_DAN_MO_PHONG_GUI.md`](HUONG_DAN_MO_PHONG_GUI.md).
+>
 > Chạy mô phỏng, xuất hình sơ đồ RTL trên Vivado, tạo bitstream/`.xsa` và nạp board bằng Vitis (từng bước bấm trên giao diện): xem [`HUONG_DAN_VIVADO_VITIS.md`](HUONG_DAN_VIVADO_VITIS.md).
 >
 > Testbench riêng cho từng module, cách chạy trên Vivado và đọc kết quả (monitor, waveform): xem [`tb/HUONG_DAN_TESTBENCH.md`](tb/HUONG_DAN_TESTBENCH.md).
@@ -139,7 +141,7 @@ vivado -mode gui   -source sim_only.tcl      # mở GUI để xem waveform
 Hoặc trong project đầy đủ (mục 6): **Flow Navigator → Run Simulation → Run Behavioral Simulation** (top mô phỏng là `tb_lprnet`,
 các file `.mem` đã được add vào project nên Vivado tự chép vào thư mục mô phỏng).
 
-Kết quả mong đợi trên console (mất khoảng 10–20 phút vì mô phỏng ~1,6 triệu chu kỳ):
+Kết quả mong đợi trên console (mất khoảng 0,5–2 phút vì mô phỏng ~1,6 triệu chu kỳ):
 ```
 [TB] ID = 4c505231
 [TB] Nap anh 94x24 (2256 pixel) qua AXI ...
@@ -162,7 +164,7 @@ Muốn xem waveform: trong GUI thêm tín hiệu `tb_lprnet/dut/u_core/op_idx`, 
 Testbench `tb/tb_lprnet_multi.v` chạy lần lượt N ảnh qua AXI (giống chạy thật), so chuỗi RTL đọc ra với **nhãn trong tên file**
 và in độ chính xác (đúng bao nhiêu ảnh / tổng số ảnh), đồng thời kiểm tra RTL có khớp mô hình Python không.
 
-1. Tạo dữ liệu (tối đa 64 ảnh; mỗi ảnh mô phỏng mất vài phút nên nên dùng 5–20 ảnh):
+1. Tạo dữ liệu (tối đa 128 ảnh = `MAX_IMG`; mỗi ảnh mô phỏng mất khoảng 20–40 giây, 128 ảnh khoảng 40–70 phút):
    ```bash
    cd fpga/python
    ```
@@ -183,7 +185,7 @@ và in độ chính xác (đúng bao nhiêu ảnh / tổng số ảnh), đồng 
    [MULTI] Do chinh xac       : 9/10 = 90.00 %
    [MULTI] RTL khop mo hinh Python: 10/10
    ```
-   Cảnh báo `$readmemh ... Not enough words in the file` là bình thường (mảng trong testbench dành sẵn cho 64 ảnh,
+   Cảnh báo `$readmemh ... Not enough words in the file` là bình thường (mảng trong testbench dành sẵn cho 128 ảnh,
    file chỉ chứa N ảnh).
 
 ## 6. Bước 4 – Tạo project Vivado và build bitstream cho ZCU104
