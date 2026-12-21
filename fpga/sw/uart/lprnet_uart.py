@@ -151,6 +151,8 @@ def main():
     ap.add_argument('--limit', type=int, default=0, help='chi chay N anh dau (0 = tat ca)')
     ap.add_argument('--compare', action='store_true',
                     help='so voi mo hinh so nguyen tren PC (can fpga/mem/lprnet_q.pkl cung bo trong so voi bitstream)')
+    ap.add_argument('--q', default=os.path.join(HERE, '../../mem/lprnet_q.pkl'),
+                    help='file tham so luong tu hoa cho --compare (mac dinh fpga/mem/lprnet_q.pkl)')
     ap.add_argument('--show_wrong', type=int, default=30)
     ap.add_argument('--csv', default='', help='file CSV so lieu tung anh (mac dinh <repo>/logs/uart_metrics_<time>.csv)')
     ap.add_argument('--util_dir', default=os.path.join(HERE, '../../vivado/output'),
@@ -169,8 +171,16 @@ def main():
 
     q = None
     if a.compare:
-        import lprnet_fpga as L
-        q = L.load_q(os.path.join(HERE, '../../mem/lprnet_q.pkl'))
+        try:
+            import lprnet_fpga as L
+        except ImportError as e:
+            sys.exit('--compare: khong import duoc fpga/python/lprnet_fpga.py (%s). '
+                     'Chay script tu ban repo day du (fpga/sw/uart nam canh fpga/python).' % e)
+        if not os.path.isfile(a.q):
+            sys.exit('--compare: khong thay %s. Chep lprnet_q.pkl (cung lan export voi bitstream) '
+                     'vao do, hoac chi duong dan bang --q <file>.' % os.path.abspath(a.q))
+        q = L.load_q(a.q)
+        print('So sanh voi mo hinh so nguyen tren PC: %s' % os.path.abspath(a.q))
 
     csv_path = a.csv or os.path.join(os.environ.get('LPRNET_LOG_DIR') or os.path.join(HERE, '../../../logs'),
                                      'uart_metrics_%s.csv' % time.strftime('%Y%m%d_%H%M%S'))

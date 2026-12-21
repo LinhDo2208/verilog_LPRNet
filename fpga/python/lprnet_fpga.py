@@ -466,9 +466,23 @@ def save_q(q, path):
 
 
 def load_q(path):
+    """Doc lprnet_q.pkl. Chay duoc ca khi file tao bang numpy 2.x (luu ten module 'numpy._core')
+    nhung may doc dung numpy 1.x (chi co 'numpy.core'), va nguoc lai."""
     import pickle
+
+    class _NpCompatUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            try:
+                return super().find_class(module, name)
+            except ImportError:
+                if module.startswith('numpy._core'):
+                    return super().find_class('numpy.core' + module[len('numpy._core'):], name)
+                if module.startswith('numpy.core'):
+                    return super().find_class('numpy._core' + module[len('numpy.core'):], name)
+                raise
+
     with open(path, 'rb') as f:
-        return pickle.load(f)
+        return _NpCompatUnpickler(f).load()
 
 
 def write_image_mem(img_u8, path):

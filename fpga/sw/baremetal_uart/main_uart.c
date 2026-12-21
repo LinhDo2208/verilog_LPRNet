@@ -15,6 +15,8 @@
  *   board -> PC  : "RES <len> <c0> <c1> ... <cycles>\r\n"   (c = chi so ky tu trong bang CHARS)
  *                  "STAT t_write_us=.. t_compute_us=.. t_read_us=.. t_infer_us=.. pl_cycles=..
  *                        temp_ps_mC=.. temp_pl_mC=.. vccint_mV=.. vccaux_mV=.. vccbram_mV=..\r\n"
+ *                  "PLATE <chuoi bien so>\r\n"   (dang chu de doc tren terminal, vd PLATE 30A12345;
+ *                        'Đ' in bang UTF-8; lprnet_uart.py bo qua dong nay, chi doc RES/STAT)
  *                  hoac "ERR CHECKSUM\r\n" / "ERR TIMEOUT\r\n"
  * Khi khoi dong board in "LPRNET READY\r\n" va "INFO timer_hz=<tan so bo dem thoi gian>".
  *
@@ -56,6 +58,13 @@
 #define SM_VCCINT     0x004u
 #define SM_VCCAUX     0x008u
 #define SM_VCCBRAM    0x018u
+
+/* bang 38 lop cua model (giong CHARS trong export_fpga.py): chi so -> ky tu.
+ * 36 = 'Đ' (UTF-8: 0xC4 0x90), 37 = blank cua CTC (khong bao gio co trong chuoi da giai ma). */
+static const char *CHARS[38] = {
+    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F", "G", "H", "J", "K",
+    "L", "M", "N", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "I", "O", "\xC4\x90", "-"
+};
 
 static inline void wr(u32 off, u32 v) { Xil_Out32(LPRNET_BASE + off, v); }
 static inline u32  rd(u32 off)        { return Xil_In32(LPRNET_BASE + off); }
@@ -155,6 +164,11 @@ int main(void)
                    "temp_ps_mC=%d temp_pl_mC=%d vccint_mV=%d vccaux_mV=%d vccbram_mV=%d\r\n",
                    (int)ticks_to_us(t1 - t0), (int)ticks_to_us(t2 - t1), (int)ticks_to_us(t3 - t2),
                    (int)ticks_to_us(t3 - t0), (int)cyc, tps, tpl, vint, vaux, vbram);
+        /* 6) chuoi bien so dang chu (de doc truc tiep tren picocom / PuTTY) */
+        xil_printf("PLATE ");
+        for (u32 i = 0; i < n && i < 18; i++)
+            xil_printf("%s", dec[i] < 38u ? CHARS[dec[i]] : "?");
+        xil_printf("\r\n");
     }
     return 0;
 }

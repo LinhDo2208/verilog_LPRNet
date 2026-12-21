@@ -265,7 +265,7 @@ Cổng USB-UART của ZCU104 nối vào **UART0 của PS (ARM)**, không nối t
    * `--compare`: so thêm với mô hình số nguyên trên PC (`fpga/mem/lprnet_q.pkl` phải cùng bộ trọng số với bitstream).
    * Tốc độ: 115200 baud ≈ 0,6 s/ảnh (truyền 6768 byte); phần tính trên FPGA chỉ ~16 ms.
 3. Giao thức (nếu muốn tự viết phần mềm khác): gửi `LPRI` + 6768 byte (pixel `h·94+w`, mỗi pixel B,G,R) + 1 byte checksum
-   (tổng các byte mod 256); board trả `RES <len> <c0> … <cycles>` (chỉ số ký tự trong bảng `CHARS`) hoặc `ERR …`.
+   (tổng các byte mod 256); board trả `RES <len> <c0> … <cycles>` (chỉ số ký tự trong bảng `CHARS`), dòng `STAT …` (thời gian, cảm biến) và dòng `PLATE <biển số>` (dạng chữ, để đọc trực tiếp trên picocom/PuTTY), hoặc `ERR …`.
 
 ### Nhiều ảnh + độ chính xác trên board
 
