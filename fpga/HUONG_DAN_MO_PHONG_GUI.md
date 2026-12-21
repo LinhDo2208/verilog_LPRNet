@@ -384,7 +384,7 @@ vivado -mode gui -source sim_only.tcl -tclargs multi wave
 | Chạy nhầm testbench | Kiểm tra testbench in đậm trong *sim_1*, và dòng *Simulation top module name* trong Settings |
 | `[MULTI] Khong doc duoc test_set_info.mem` | Chưa chạy `make_test_set.py`, hoặc file `.mem` chưa có trong *Simulation Sources* (thêm theo mục 2, Cách 2 bước 6) |
 | `$readmemh ... Not enough words in the file` | Bình thường: mảng của testbench dành cho 128 ảnh, file chỉ có N ảnh |
-| Chỉ chạy 64 ảnh dù tạo 128 | `MAX_IMG` trong `tb_lprnet_multi.v` còn là 64. Sửa thành 128 (mục 1) |
+| Chỉ chạy 64 ảnh dù tạo 128 (`[MULTI] Bat dau mo phong 64 anh`) | Testbench mà project **đang dùng** vẫn có `MAX_IMG = 64`. Kiểm tra: chuột phải `tb_lprnet_multi` → *Source File Properties* → *Location*. Nếu đường dẫn nằm trong `....srcs/sim_1/imports/` thì đó là **bản copy cũ**: sửa `MAX_IMG` ngay trong bản đó, hoặc *Remove File from Project* rồi add lại `fpga/tb/tb_lprnet_multi.v` không tick *Copy sources into project*. Sửa xong: đóng mô phỏng → *Reset Behavioral Simulation* → chạy lại |
 | Kết quả không đổi sau khi tạo lại `.mem` | Project đã *Copy sources into project*, nên đang dùng bản cũ. Xoá file `.mem` trong project, add lại không tick Copy. Hoặc *Reset Behavioral Simulation* |
 | Tín hiệu trong waveform trống (testbench lớn) | Không ghi lịch sử vì tắt `log_all_signals`. Làm theo mục 6.2 (dừng ở 1 ns, thêm tín hiệu, Run All) |
 | GUI rất chậm hoặc ổ đĩa đầy khi chạy nhiều ảnh | Đã bật `log_all_signals` hoặc thêm bus lớn vào waveform. Tắt đi, đóng mô phỏng, chạy lại |
