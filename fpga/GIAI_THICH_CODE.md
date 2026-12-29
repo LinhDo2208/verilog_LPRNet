@@ -523,7 +523,7 @@ chạy `run_int` để có chuỗi mong đợi. Ghi `test_set_info.mem` theo đ�
 * `prepare()`: giống lúc train (BGR, ghép 2 dòng, resize 94×24).
 * Lớp `Board`: mở cổng bằng `pyserial`; `run(img)` gửi `b'LPRI'` + `img.tobytes()` (numpy lưu theo `h, w, kênh` nên đúng thứ tự
   pixel `h·94+w`, mỗi pixel B,G,R) + 1 byte checksum. Sau đó đọc từng dòng: bỏ qua dòng lạ (`LPRNET READY`),
-  `RES ...` → tách độ dài, các chỉ số ký tự và số chu kỳ; `ERR ...` → báo lỗi; quá thời gian → `TimeoutError`.
+  `RES <len> <biển số> <cycles>` → lấy chuỗi biển số (đọc dòng bằng UTF-8 để nhận đúng `Đ`) và số chu kỳ; `ERR ...` → báo lỗi; quá thời gian → `TimeoutError`.
 * `main()`: gom danh sách ảnh (`--image`, `--image_dir` quét cả thư mục con, `--limit`), chạy từng ảnh, so với nhãn,
   tuỳ chọn `--compare` chạy `lprnet_fpga.run_int` trên PC để kiểm tra board có ra đúng như mô hình không.
   Cuối cùng in tổng số ảnh, số đúng/sai, **độ chính xác**, số ảnh khớp PC và danh sách ảnh sai. Có ghi log qua `run_logger`.
@@ -583,7 +583,7 @@ Biến `OUT`, `MEM` để đổi thư mục build/thư mục dữ liệu.
   - Vòng lặp vô hạn: đọc từng byte bằng `XUartPs_RecvByte` (chờ vô hạn) cho tới khi gặp đủ chuỗi đồng bộ `LPRI`
     (có xử lý trường hợp byte rác chen giữa); sau đó đọc 3 byte/pixel bằng `rx_byte_timeout` (đọc thanh ghi FIFO khi
     `XUartPs_IsReceiveData`, bỏ cuộc sau vài giây nếu PC ngừng gửi) và **ghi ngay pixel vào PL** (`0x8000 + 4p`), đồng thời cộng checksum.
-  - Kiểm tra checksum → `CTRL = 1` → chờ `done` → `xil_printf("RES len c0 c1 ... cycles")`.
+  - Kiểm tra checksum → `CTRL = 1` → chờ `done` → đổi chỉ số lớp thành ký tự bằng bảng `CHARS` (hàm `idx_to_text`) → `xil_printf("RES len <biển số> cycles")`, ví dụ `RES 6 11A003 1620153`.
   - Ảnh được nhận hết vào mảng `img_buf` trong RAM của ARM trước (để thời gian truyền UART không bị tính vào thời gian suy luận),
     kiểm tra checksum, rồi mới đo: `t0` → ghi 2256 pixel vào PL → `t1` → start, chờ done → `t2` → đọc chuỗi + số chu kỳ → `t3`
     (`XTime_GetTime`, đổi ra µs bằng `COUNTS_PER_SECOND`).

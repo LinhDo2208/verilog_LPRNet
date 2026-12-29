@@ -236,8 +236,9 @@ Kiểm tra `output/timing_summary.rpt`: WNS phải ≥ 0. Nếu âm, giảm cloc
    **Run As → Launch Hardware**. Terminal in ra:
    ```
    === LPRNet tren FPGA ZCU104 ===
-   Bien so : 30A12345
-   Mong doi: 30A12345  (mo hinh so nguyen tren PC)
+   Bien so  : 30A12345
+   Mong doi : 30A12345 (mo hinh so nguyen tren PC) -> KHOP
+   18 vi tri: 3-0A-1-2-34-5---- (truoc khi giai ma CTC)
    Thoi gian PL: 16xxxxx chu ky = 16xxx us @100MHz
    ```
 
@@ -265,7 +266,7 @@ Cổng USB-UART của ZCU104 nối vào **UART0 của PS (ARM)**, không nối t
    * `--compare`: so thêm với mô hình số nguyên trên PC (`fpga/mem/lprnet_q.pkl` phải cùng bộ trọng số với bitstream).
    * Tốc độ: 115200 baud ≈ 0,6 s/ảnh (truyền 6768 byte); phần tính trên FPGA chỉ ~16 ms.
 3. Giao thức (nếu muốn tự viết phần mềm khác): gửi `LPRI` + 6768 byte (pixel `h·94+w`, mỗi pixel B,G,R) + 1 byte checksum
-   (tổng các byte mod 256); board trả `RES <len> <c0> … <cycles>` (chỉ số ký tự trong bảng `CHARS`), dòng `STAT …` (thời gian, cảm biến) và dòng `PLATE <biển số>` (dạng chữ, để đọc trực tiếp trên picocom/PuTTY), hoặc `ERR …`.
+   (tổng các byte mod 256); board trả `RES <len> <biển số> <cycles>` (biển số dạng chuỗi ký tự, ví dụ `RES 6 11A003 1620153`; `Đ` gửi bằng UTF-8), dòng `STAT …` (thời gian, cảm biến), hoặc `ERR …`.
 
 ### Nhiều ảnh + độ chính xác trên board
 

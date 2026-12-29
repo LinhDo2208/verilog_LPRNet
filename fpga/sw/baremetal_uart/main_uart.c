@@ -12,11 +12,10 @@
  *   PC  -> board : 'L' 'P' 'R' 'I'  (4 byte dong bo)
  *                  6768 byte anh 94x24, thu tu pixel h*94+w, moi pixel 3 byte B,G,R (0..255)
  *                  1 byte checksum = tong 6768 byte mod 256
- *   board -> PC  : "RES <len> <c0> <c1> ... <cycles>\r\n"   (c = chi so ky tu trong bang CHARS)
+ *   board -> PC  : "RES <len> <bien so> <cycles>\r\n"   (bien so dang CHUOI KY TU, vd RES 8 30A12345 1620153;
+ *                        'Đ' gui bang UTF-8; chuoi rong (len = 0) thi o bien so de trong)
  *                  "STAT t_write_us=.. t_compute_us=.. t_read_us=.. t_infer_us=.. pl_cycles=..
  *                        temp_ps_mC=.. temp_pl_mC=.. vccint_mV=.. vccaux_mV=.. vccbram_mV=..\r\n"
- *                  "PLATE <chuoi bien so>\r\n"   (dang chu de doc tren terminal, vd PLATE 30A12345;
- *                        'Đ' in bang UTF-8; lprnet_uart.py bo qua dong nay, chi doc RES/STAT)
  *                  hoac "ERR CHECKSUM\r\n" / "ERR TIMEOUT\r\n"
  * Khi khoi dong board in "LPRNET READY\r\n" va "INFO timer_hz=<tan so bo dem thoi gian>".
  *
@@ -33,6 +32,7 @@
  * Tao project trong Vitis giong sw/baremetal (platform tu lprnet_zcu104.xsa, app "Hello World"),
  * thay helloworld.c bang file nay. STDIN/STDOUT cua BSP phai la psu_uart_0 (mac dinh).
  */
+#include <string.h>
 #include "xil_io.h"
 #include "xil_printf.h"
 #include "xparameters.h"
@@ -70,6 +70,22 @@ static inline void wr(u32 off, u32 v) { Xil_Out32(LPRNET_BASE + off, v); }
 static inline u32  rd(u32 off)        { return Xil_In32(LPRNET_BASE + off); }
 
 static u8 img_buf[NPIX * 3];
+
+/* doi day chi so lop thanh chuoi ky tu bien so; tra ve do dai chuoi (byte) */
+static int idx_to_text(const u32 *idx, u32 n, char *out, int cap)
+{
+    int len = 0;
+    out[0] = '\0';
+    for (u32 i = 0; i < n; i++) {
+        const char *ch = idx[i] < 38u ? CHARS[idx[i]] : "?";
+        int k = (int)strlen(ch);
+        if (len + k >= cap) break;
+        memcpy(out + len, ch, (size_t)k);
+        len += k;
+    }
+    out[len] = '\0';
+    return len;
+}
 
 /* doc 1 byte, cho toi da ~ vai giay; tra ve -1 neu het thoi gian */
 static int rx_byte_timeout(void)
@@ -142,6 +158,7 @@ int main(void)
             ;
         XTime_GetTime(&t2);
         u32 n = rd(REG_LEN);
+        if (n > 18u) n = 18u;
         u32 dec[18];
         for (u32 i = 0; i < n && i < 18; i++)
             dec[i] = rd(REG_DEC + 4u * i);
@@ -155,20 +172,14 @@ int main(void)
         int vaux  = volt_mV(AMS_PL_BASE, SM_VCCAUX);
         int vbram = volt_mV(AMS_PL_BASE, SM_VCCBRAM);
 
-        /* 5) gui ket qua + so lieu do dac ve PC */
-        xil_printf("RES %d", (int)n);
-        for (u32 i = 0; i < n && i < 18; i++)
-            xil_printf(" %d", (int)dec[i]);
-        xil_printf(" %d\r\n", (int)cyc);
+        /* 5) gui ket qua (chuoi ky tu bien so) + so lieu do dac ve PC */
+        char plate[18 * 2 + 1];
+        idx_to_text(dec, n, plate, (int)sizeof(plate));
+        xil_printf("RES %d %s %d\r\n", (int)n, plate, (int)cyc);
         xil_printf("STAT t_write_us=%d t_compute_us=%d t_read_us=%d t_infer_us=%d pl_cycles=%d "
                    "temp_ps_mC=%d temp_pl_mC=%d vccint_mV=%d vccaux_mV=%d vccbram_mV=%d\r\n",
                    (int)ticks_to_us(t1 - t0), (int)ticks_to_us(t2 - t1), (int)ticks_to_us(t3 - t2),
                    (int)ticks_to_us(t3 - t0), (int)cyc, tps, tpl, vint, vaux, vbram);
-        /* 6) chuoi bien so dang chu (de doc truc tiep tren picocom / PuTTY) */
-        xil_printf("PLATE ");
-        for (u32 i = 0; i < n && i < 18; i++)
-            xil_printf("%s", dec[i] < 38u ? CHARS[dec[i]] : "?");
-        xil_printf("\r\n");
     }
     return 0;
 }

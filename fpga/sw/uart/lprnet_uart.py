@@ -73,7 +73,7 @@ class Board:
         self.ser.reset_input_buffer()
 
     def _readline(self, t0, limit):
-        line = self.ser.readline().decode('ascii', errors='replace').strip()
+        line = self.ser.readline().decode('utf-8', errors='replace').strip()   # 'Đ' gui bang UTF-8
         if not line and time.time() - t0 > limit:
             raise TimeoutError('Board khong tra loi (kiem tra cong COM, baud, chuong trinh main_uart.c)')
         return line
@@ -89,18 +89,18 @@ class Board:
         text = cyc = None
         while text is None:
             line = self._readline(t0, limit)
-            if line.startswith('RES'):
-                v = [int(x) for x in line.split()[1:]]
-                n = v[0]
-                text = ''.join(CHARS[c] if c < len(CHARS) else '?' for c in v[1:1 + n])
-                cyc = v[1 + n]
+            if line.startswith('RES'):                          # "RES <len> <bien so> <cycles>"
+                p = line.split()
+                n = int(p[1])
+                text = p[2] if n > 0 else ''                    # len = 0 -> khong co truong bien so
+                cyc = int(p[-1])
             elif line.startswith('ERR'):
                 raise RuntimeError('Board bao loi: ' + line)
             # cac dong khac (vd "LPRNET READY", "INFO ...") bo qua
         stat = {}
         t1 = time.time()
         while time.time() - t1 < 2.0:                           # dong STAT theo ngay sau RES
-            line = self.ser.readline().decode('ascii', errors='replace').strip()
+            line = self.ser.readline().decode('utf-8', errors='replace').strip()
             if line.startswith('STAT'):
                 for kv in line.split()[1:]:
                     k, _, v = kv.partition('=')

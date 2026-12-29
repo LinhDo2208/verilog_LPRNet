@@ -315,8 +315,9 @@ Vitis có 2 kiểu giao diện. **Vitis Classic** là bản ≤ 2023.1; với b�
 5. **Kết quả trên terminal** khi dùng `main.c`:
    ```
    === LPRNet tren FPGA ZCU104 ===
-   Bien so : 30A12345
-   Mong doi: 30A12345  (mo hinh so nguyen tren PC)
+   Bien so  : 30A12345
+   Mong doi : 30A12345 (mo hinh so nguyen tren PC) -> KHOP
+   18 vi tri: 3-0A-1-2-34-5---- (truoc khi giai ma CTC)
    Thoi gian PL: 16xxxxx chu ky = 16xxx us @100MHz
    ```
    Dùng `main_uart.c` thì terminal in `LPRNET READY`. Sau đó **đóng terminal** và chạy trên máy tính:

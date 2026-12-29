@@ -67,7 +67,9 @@ def main():
             f.write('// Sinh tu dong boi make_test_vector.py tu anh: %s\n' % os.path.basename(a.image))
             f.write('// Ket qua mong doi (mo hinh so nguyen): %s\n' % txt_q)
             f.write('#ifndef TEST_IMAGE_H\n#define TEST_IMAGE_H\n#include <stdint.h>\n')
-            f.write('#define TEST_IMAGE_EXPECTED "%s"\n' % txt_q.replace('Đ', 'DD'))
+            # chuoi C dang UTF-8 (giong bang CHARS trong main.c); 'Đ' tach thanh literal rieng
+            # "\xC4\x90" de ky tu ngay sau khong bi doc nham vao ma hex
+            f.write('#define TEST_IMAGE_EXPECTED "%s"\n' % txt_q.replace('Đ', '" "\\xC4\\x90" "'))
             f.write('static const uint32_t test_image[24 * 94] = {\n')
             px = []
             for h in range(24):
